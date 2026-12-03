@@ -1,4 +1,7 @@
 import type { ServicesPageData } from "@/types/services";
+import { dekoEventsPhoto } from "@/helper/dekoEventsPhotos";
+
+const photoSrc = (photoNumber: number) => dekoEventsPhoto(photoNumber).src;
 
 export const servicesPageData: ServicesPageData = {
   heroSlides: [
@@ -19,16 +22,23 @@ export const servicesPageData: ServicesPageData = {
     description:
       "Professional wedding and event planning with thoughtful styling, creative direction, and seamless execution for every celebration. Explore our services to find the perfect fit for your next event.",
     items: [
-      { title: "Corporate ", accent: "Events", image: "/service/service2.jpg" },
-      { title: "Birthday", accent: "Planner", image: "/service/service1.jpg" },
-      { title: "Master of", accent: "Decor", image: "/service/service3.jpg" },
+      {
+        title: "Outdoor",
+        accent: "Décor",
+        image: photoSrc(43),
+        gallery: [46, 38, 32, 24, 1, 81].map(photoSrc),
+      },
       {
         title: "Birthday",
-        accent: "Decoration",
-        image: "/service/service4.webp",
+        accent: "Event",
+        image: photoSrc(19),
+        gallery: [photoSrc(24)],
       },
-      { title: "Engagement", accent: "Decor", image: "/service/service5.heic" },
-      { title: "Luxury", accent: "Setups", image: "/service/service7.jpg" },
+      { title: "Balloon", accent: "Décor", image: photoSrc(34) },
+      { title: "Indoor", accent: "Décor", image: photoSrc(38) },
+      { title: "Personalized", accent: "Add-on", image: photoSrc(54) },
+      { title: "Wedding", accent: "Décor", image: photoSrc(66) },
+      { title: "Balloon", accent: "Hamper", image: photoSrc(170) },
     ],
     itemCtaLabel: "Explore More →",
   },

@@ -1,30 +1,37 @@
 import type { HomePageData } from "@/types/home";
+import { dekoEventsPhoto } from "@/helper/dekoEventsPhotos";
+import { servicesData as clientServicesData } from "@/helper/servicesData";
 
 export const homeData: HomePageData = {
   heroData: {
     slides: [
       {
-        image: "/event2.jpg",
+        image: dekoEventsPhoto(16).src,
         tag: "Dream Maker",
         title: "Birthday & Event Planner For Colorful Couples",
         description:
           "We would love to meet up and chat about how we can make <span>your dream</span> Event happen!",
       },
       {
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882089/20_v45smo.webp",
+        image: dekoEventsPhoto(28).src,
         tag: "Elegant Moments",
         title: "International & Destination Events Planner",
         description:
           "o matter your dreams - we can assist you in planning your <span>weddings - events</span>",
       },
       {
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882097/27_w60kss.webp",
+        image: dekoEventsPhoto(40).src,
         tag: "Luxury Experience",
         title: "We Make Your Event Dreams Come",
         description:
           "We believe that it is all about the <span>big dreams</span> and the small details!",
+      },
+      {
+        image: dekoEventsPhoto(66).src,
+        tag: "Wedding Décor",
+        title: "Wedding Décor Designed Around Your Day",
+        description:
+          "From your backdrop to the finishing touches, we bring <span>your vision</span> to life.",
       },
     ],
   },
@@ -45,54 +52,7 @@ export const homeData: HomePageData = {
     cta: { label: "Find out more" },
   },
 
-  servicesData: {
-    eyebrow: "The Experience",
-    heading: {
-      title: "Explore",
-      scriptWord: "Services",
-    },
-    description:
-      "Professional wedding and event planning with thoughtful styling, creative direction, and seamless execution for every celebration. Explore our services to find the perfect fit for your next event.",
-    items: [
-      {
-        title: "Luxury",
-        accent: "decor",
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882086/5_jueebl.webp",
-      },
-      {
-        title: "Personalized",
-        accent: "Add-ons",
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882083/12_wzx9li.webp",
-      },
-      {
-        title: "Balloon",
-        accent: "garlands",
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882074/11_h1vljt.webp",
-      },
-      {
-        title: "Center",
-        accent: "pieces",
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882086/19_x4ny5v.webp",
-      },
-      {
-        title: "3D",
-        accent: "props",
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882071/6_gwoarc.webp",
-      },
-      {
-        title: "Floral",
-        accent: "installs",
-        image:
-          "https://res.cloudinary.com/dzjyyemdr/image/upload/v1777882097/27_w60kss.webp",
-      },
-    ],
-    itemCtaLabel: "Explore More →",
-  },
+  servicesData: clientServicesData,
 
   reviewsData: {
     backgroundImage:
