@@ -1,0 +1,42 @@
+.wordmark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  color: white;
+  font: 400 clamp(2rem, 3.1vw, 2.6rem)/1 var(--font-league-script), cursive;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+  -webkit-text-stroke: .4px currentColor;
+}
+
+.language {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  color: #f9f4eb;
+  font: 400 .64rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.language button {
+  min-height: 42px;
+  min-width: 29px;
+  padding: 0 5px;
+  background: transparent;
+  opacity: .7;
+  cursor: pointer;
+}
+
+.language button[aria-pressed="true"] {
+  opacity: 1;
+  font-weight: 750;
+}
+
+.language span { opacity: .55; }
+
+.wordmark:focus-visible, .language button:focus-visible {
+  outline: 2px solid #efbaa8;
+  outline-offset: 5px;
+}

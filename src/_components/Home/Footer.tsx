@@ -5,7 +5,8 @@ import Image from "next/image";
 import TextPressure from "@/helper/TextPressure";
 import { useEffect, useRef, useState } from "react";
 import { useSiteLanguage } from "../SiteLanguage";
-import { brandLogo, brandName, instagramHandle, instagramUrl } from "@/helper/dekoBrand";
+import { brandName, instagramHandle, instagramUrl } from "@/helper/dekoBrand";
+import decorator from "../../../public/deko/footer-decorator.webp";
 
 const exploreLinks = [
   { label: "Our work", de: "Unsere Arbeiten", href: "/portfolio" },
@@ -16,62 +17,63 @@ const exploreLinks = [
 
 export default function Footer() {
   const { t } = useSiteLanguage();
-  const [footerHeight, setFooterHeight] = useState(0);
+  const [pinnedHeight, setPinnedHeight] = useState(0);
   const footerRef = useRef<HTMLElement>(null);
 
-  // Automatically measure the footer's height so the scroll spacer is perfectly sized
   useEffect(() => {
-    const resizeObserver = new ResizeObserver(() => {
-      if (footerRef.current) {
-        setFooterHeight(footerRef.current.offsetHeight);
-      }
-    });
+    const footer = footerRef.current;
+    if (!footer) return;
 
-    if (footerRef.current) {
-      resizeObserver.observe(footerRef.current);
-    }
-
-    return () => resizeObserver.disconnect();
+    const measure = () => {
+      const height = footer.offsetHeight;
+      setPinnedHeight(height <= window.innerHeight ? height : 0);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(footer);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
-
-  // If the height hasn't been calculated yet, fall back to standard document flow
-  const isMounted = footerHeight > 0;
 
   return (
     <div
       className="relative w-full"
       style={{
-        height: isMounted ? `${footerHeight}px` : "auto",
-        clipPath: isMounted
+        height: pinnedHeight || "auto",
+        clipPath: pinnedHeight
           ? "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
           : "none",
       }}
     >
-      <div className={isMounted ? "fixed bottom-0 left-0 w-full" : "relative"}>
+      <div className={pinnedHeight ? "fixed bottom-0 left-0 w-full" : "relative"}>
         <footer
           ref={footerRef}
           className="bg-[#7e8978] px-6 pb-6 pt-8 text-[#ffffff] md:px-10 md:pt-10"
         >
           <div className="mx-auto w-full max-w-7xl">
-            <div style={{ position: "relative", height: "90px" }}>
-              <TextPressure
-                text={t("Plan your event with Gessica", "Plane dein Fest mit Gessica")}
-                flex
-                alpha={false}
-                stroke={false}
-                width
-                weight
-                italic
-                textColor="#ffffff"
-                strokeColor="#5227FF"
-                minFontSize={36}
-              />
-            </div>
+            <TextPressure
+              text={t("Plan your event with us", "Plane dein Fest mit uns")}
+              radius={0.5}
+              smoothing={0.5}
+              idle="wave"
+              idleSpeed={1}
+              clickRipple
+              minFontSize={36}
+            />
 
-            <Link href="/" className="mt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 rounded-[22px] bg-white p-6 text-center text-[#4f584f] md:mt-6">
-              <Image src={brandLogo} alt="" width={128} height={128} unoptimized className="size-24 rounded-full md:size-32" />
-              <span className="font-serif text-3xl md:text-5xl">{brandName}</span>
-            </Link>
+            <div className="relative isolate mt-2 flex justify-center before:absolute before:inset-x-0 before:top-7 before:bottom-0 before:-z-10 before:rounded-[22px] before:bg-white md:mt-4 md:before:top-12">
+              <Link href="/" aria-label={t("Deko Events homepage", "Deko Events – Startseite")}
+                className="block max-w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#394539]">
+                <Image
+                  src={decorator}
+                  alt={t("Illustration of a decorator holding pink and champagne balloons", "Illustration einer Dekorateurin mit rosa und champagnerfarbenen Ballons")}
+                  sizes="(min-width: 768px) 292px, 203px"
+                  className="block h-[250px] w-auto max-w-full object-contain md:h-[360px]"
+                />
+              </Link>
+            </div>
 
             <div className="mt-7 grid gap-8 border-t border-[#ffffff] pt-6 font-sans md:grid-cols-3">
               <div>

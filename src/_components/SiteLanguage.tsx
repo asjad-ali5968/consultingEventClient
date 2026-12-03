@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { Fragment, useSyncExternalStore } from "react";
 
 export type Language = "en" | "de";
 export type Translate = (english: string, german: string) => string;
@@ -46,15 +46,19 @@ export function useSiteLanguage() {
   return { language, t: translations[language] };
 }
 
-export function LanguageSwitch({ className }: { className: string }) {
+export function LanguageSwitch({ className, header = false }: { className: string; header?: boolean }) {
   const { language, t } = useSiteLanguage();
+  const languages: Language[] = header ? ["de", "en"] : ["en", "de"];
   return (
     <div role="group" aria-label={t("Language", "Sprache")} className={className}>
-      {(["en", "de"] as const).map((code) => (
-        <button key={code} type="button" lang={code} aria-label={code === "en" ? "English" : "Deutsch"}
-          aria-pressed={language === code} onClick={() => setLanguage(code)}>
-          {code.toUpperCase()}
-        </button>
+      {languages.map((code, index) => (
+        <Fragment key={code}>
+          {header && index === 1 && <span aria-hidden="true">/</span>}
+          <button type="button" lang={code} aria-label={code === "en" ? "English" : "Deutsch"}
+            aria-pressed={language === code} onClick={() => setLanguage(code)}>
+            {code.toUpperCase()}
+          </button>
+        </Fragment>
       ))}
     </div>
   );

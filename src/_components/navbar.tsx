@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
-import { brandLogo, brandName } from "@/helper/dekoBrand";
+import { brandName } from "@/helper/dekoBrand";
 import { LanguageSwitch, useSiteLanguage } from "./SiteLanguage";
+import styles from "./navbar.module.css";
 
 const navItems = [
   { label: "Home", de: "Startseite", href: "/" },
@@ -67,17 +67,8 @@ export default function Navbar() {
       style={{ fontFamily: "var(--font-playfair-display), serif" }}
     >
       <nav aria-label={t("Main navigation", "Hauptnavigation")} className="mx-auto flex h-20 w-full max-w-[1500px] items-center gap-2 px-4 max-[359px]:px-3 sm:gap-5 sm:px-8">
-        <Link href="/" aria-label={brandName} onClick={() => setIsMenuOpen(false)} className="mr-auto flex shrink-0 items-center gap-2 text-white sm:gap-3">
-          <Image
-            src={brandLogo}
-            alt=""
-            width={56}
-            height={56}
-            priority
-            unoptimized
-            className="size-12 rounded-full max-[359px]:size-10 sm:size-14"
-          />
-          <span className="text-lg sm:text-xl">Deko Events</span>
+        <Link href="/" aria-label={brandName} onClick={() => setIsMenuOpen(false)} className={styles.wordmark}>
+          Deko Events
         </Link>
 
         <ul className="hidden items-center gap-6 text-white xl:flex 2xl:gap-9">
@@ -123,7 +114,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <LanguageSwitch className="flex shrink-0 rounded-full border border-white/60 bg-black/45 p-0.5 font-sans text-xs font-semibold tracking-wider text-white [&_button]:min-h-10 [&_button]:min-w-10 [&_button]:cursor-pointer [&_button]:rounded-full [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button[aria-pressed=true]]:bg-white [&_button[aria-pressed=true]]:text-[#384038]" />
+        <LanguageSwitch header className={styles.language} />
         <button
           type="button"
           aria-label={isMenuOpen ? t("Close menu", "Menü schließen") : t("Open menu", "Menü öffnen")}
