@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ReactLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
 import {
   Playfair_Display,
   Didact_Gothic,
@@ -35,7 +37,8 @@ const leagueScript = League_Script({
 
 export const metadata: Metadata = {
   title: brandName,
-  description: "Personalised event and balloon decorations for birthdays, weddings, baptisms and baby showers in Wülfrath, NRW.",
+  description:
+    "Personalised event and balloon decorations for birthdays, weddings, baptisms and baby showers in Wülfrath, NRW.",
   icons: { icon: brandLogo, shortcut: brandLogo, apple: brandLogo },
 };
 
@@ -44,6 +47,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  console.log("sd");
   return (
     <html
       lang="en"
@@ -58,21 +62,18 @@ export default function RootLayout({
       )}
     >
       <head>
-        <link
-          rel="preload"
-          href={brandLogo}
-          as="image"
-          type="image/png"
-        />
+        <link rel="preload" href={brandLogo} as="image" type="image/png" />
       </head>
       <body className="min-h-full flex flex-col overflow-x-hidden bg-[#7E8978] text-foreground">
-        <LoaderGateProvider>
-          <FirstVisitLoader />
-          <Navbar />
+        <ReactLenis root options={{ autoRaf: true, anchors: true }}>
+          <LoaderGateProvider>
+            <FirstVisitLoader />
+            <Navbar />
 
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </LoaderGateProvider>
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </LoaderGateProvider>
+        </ReactLenis>
       </body>
     </html>
   );

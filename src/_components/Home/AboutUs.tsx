@@ -72,7 +72,7 @@ export default function AboutUs({ data }: AboutUsProps) {
         </div>
 
         <div className="relative mx-auto w-full max-w-[460px] lg:max-w-[520px]">
-          <div className="absolute -right-3 top-4 h-[320px] w-full bg-[#748173] md:-right-7 md:top-18 lg:h-[480px]" />
+          <div className="absolute -right-3 top-4 h-[320px] w-full bg-[#748173] md:-right-5 md:-top-3 lg:h-[680px]" />
 
           <div className="group relative z-10 aspect-4/5 min-h-[420px] overflow-hidden sm:min-h-[500px] lg:min-h-[620px]">
             <Image

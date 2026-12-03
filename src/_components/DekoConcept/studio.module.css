@@ -58,6 +58,7 @@
 
 .designer { color: #fff; background: var(--deep-sage); padding-block: clamp(4.5rem, 7vw, 7rem); }
 .designerInner {
+  width: min(calc(100% - 3rem), 90rem);
   display: grid;
   grid-template: "heading preview" auto "controls preview" auto / minmax(20rem, .8fr) minmax(0, 1.55fr);
   align-items: center; gap: 0 clamp(1.5rem, 3vw, 3rem);

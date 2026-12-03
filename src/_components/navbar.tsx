@@ -8,9 +8,17 @@ import { brandName } from "@/helper/dekoBrand";
 import { LanguageSwitch, useSiteLanguage } from "./SiteLanguage";
 import styles from "./navbar.module.css";
 
-const navItems = [
-  { label: "Home", de: "Startseite", href: "/" },
-  { label: "About", de: "Über uns", href: "/about" },
+type NavItem = {
+  label: string;
+  de: string;
+  href: string;
+  enabled?: boolean;
+  children?: { label: string; de: string; href: string }[];
+};
+
+const navItems: NavItem[] = [
+  { label: "Home", de: "Startseite", href: "/", enabled: true },
+  { label: "Portfolio", de: "Portfolio", href: "/portfolio", enabled: true },
   { label: "Services", de: "Leistungen", href: "/services" },
   {
     label: "Décor packages", de: "Dekopakete",
@@ -20,7 +28,7 @@ const navItems = [
       { label: "Design your celebration", de: "Dein Fest gestalten", href: "/#designer" },
     ],
   },
-  { label: "Portfolio", de: "Portfolio", href: "/portfolio" },
+  { label: "Calendar", de: "Kalender", href: "/about" },
   { label: "FAQs", de: "Häufige Fragen", href: "/#faq" },
   { label: "Contact", de: "Kontakt", href: "/contact" },
 ];
@@ -73,38 +81,30 @@ export default function Navbar() {
 
         <ul className="hidden items-center gap-6 text-white xl:flex 2xl:gap-9">
           {navItems.map((item) => (
-            <li
-              key={item.label}
-              className={item.children ? "group relative" : ""}
-            >
-              <Link
-                href={item.href}
-                className={`inline-flex items-center gap-1 font-serif text-[16px] font-normal transition-colors hover:text-zinc-300 ${
-                  pathname === item.href ? "text-[#a9bd9eee]" : "text-white"
-                }`}
-              >
-                {t(item.label, item.de)}
-                {item.children && (
-                  <span className="text-xs">
-                    <ChevronDown className="h-5 w-5 mt-1" />
-                  </span>
-                )}
-              </Link>
+            <li key={item.label} className={item.children ? "group relative" : ""}>
+              {item.enabled ? (
+                <Link
+                  href={item.href}
+                  className={`inline-flex items-center gap-1 font-serif text-[16px] font-normal transition-colors hover:text-zinc-300 ${
+                    pathname === item.href ? "text-[#a9bd9eee]" : "text-white"
+                  }`}
+                >
+                  {t(item.label, item.de)}
+                </Link>
+              ) : (
+                <span aria-disabled="true" className="inline-flex cursor-not-allowed items-center gap-1 font-serif text-[16px] font-normal text-white/50">
+                  {t(item.label, item.de)}
+                  {item.children && <ChevronDown className="mt-1 h-5 w-5" />}
+                </span>
+              )}
               {item.children && (
                 <div className="invisible absolute left-0 top-full z-50 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="w-56 bg-white py-4 text-black shadow-lg">
                     {item.children.map((child) => (
                       <li key={child.label}>
-                        <Link
-                          href={child.href}
-                          className={`block px-6 py-3 text-[16px] leading-none transition-colors hover:bg-zinc-100 ${
-                            pathname === child.href
-                              ? "text-green-600"
-                              : "text-black"
-                          }`}
-                        >
+                        <span aria-disabled="true" className="block cursor-not-allowed px-6 py-3 text-[16px] leading-none text-black/50">
                           {t(child.label, child.de)}
-                        </Link>
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -133,15 +133,21 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4 text-base text-white">
             {navItems.map((item) => (
               <li key={item.label}>
-                <Link
-                  href={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`block font-serif font-normal transition-colors hover:text-zinc-300 ${
-                    pathname === item.href ? "text-green-500" : "text-white"
-                  }`}
-                >
-                  {t(item.label, item.de)}
-                </Link>
+                {item.enabled ? (
+                  <Link
+                    href={item.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`block font-serif font-normal transition-colors hover:text-zinc-300 ${
+                      pathname === item.href ? "text-green-500" : "text-white"
+                    }`}
+                  >
+                    {t(item.label, item.de)}
+                  </Link>
+                ) : (
+                  <span aria-disabled="true" className="block cursor-not-allowed font-serif font-normal text-white/50">
+                    {t(item.label, item.de)}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

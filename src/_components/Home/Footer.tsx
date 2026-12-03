@@ -10,8 +10,6 @@ import decorator from "../../../public/deko/footer-decorator.webp";
 
 const exploreLinks = [
   { label: "Our work", de: "Unsere Arbeiten", href: "/portfolio" },
-  { label: "About us", de: "Über uns", href: "/about" },
-  { label: "Services", de: "Leistungen", href: "/services" },
   { label: "Design your celebration", de: "Dein Fest gestalten", href: "/#designer" },
 ];
 
@@ -107,9 +105,6 @@ export default function Footer() {
                 </h3>
                 <p className="mt-4 text-sm uppercase tracking-[0.06em] text-[#ffffff]/85">
                   Wülfrath · NRW
-                </p>
-                <p className="mt-2 text-sm uppercase tracking-[0.06em] text-[#ffffff]/85">
-                  <Link href="/contact" className="underline-offset-4 hover:underline">{t("Enquiries & bookings", "Anfrage & Buchung")}</Link>
                 </p>
               </div>
             </div>
