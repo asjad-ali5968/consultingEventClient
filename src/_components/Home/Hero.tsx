@@ -67,13 +67,13 @@ export default function Hero({ slides }: HeroProps) {
                 src={slide.image}
                 alt=""
                 fill
-                priority={index === 0}
+                preload={index === 0}
                 sizes="100vw"
                 quality={100}
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-black/45" />
-              <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black/90 via-black/45 to-transparent" />
+              <div className="absolute inset-0 bg-black/10" />
+              <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/85 via-black/45 to-transparent" />
             </div>
           ))}
         </div>
@@ -138,7 +138,7 @@ export default function Hero({ slides }: HeroProps) {
             type="button"
             onClick={goToPrev}
             aria-label="Previous slide"
-            className="flex h-10 w-10  justify-center  rounded-full border border-white/30 bg-black/30 text-2xl text-white/80 transition-colors hover:bg-black/70"
+            className="flex h-10 w-10  justify-center  rounded-full border border-white/50 bg-black/55 text-2xl text-white transition-colors hover:bg-black/75"
           >
             &#8249;
           </button>
@@ -146,7 +146,7 @@ export default function Hero({ slides }: HeroProps) {
             type="button"
             onClick={goToNext}
             aria-label="Next slide"
-            className="flex h-10 w-10  justify-center rounded-full border border-white/30 bg-black/30 text-2xl text-white/80 transition-colors hover:bg-black/70"
+            className="flex h-10 w-10  justify-center rounded-full border border-white/50 bg-black/55 text-2xl text-white transition-colors hover:bg-black/75"
           >
             &#8250;
           </button>

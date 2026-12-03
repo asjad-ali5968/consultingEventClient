@@ -13,13 +13,6 @@ export const homeData: HomePageData = {
           "We would love to meet up and chat about how we can make <span>your dream</span> Event happen!",
       },
       {
-        image: dekoEventsPhoto(28).src,
-        tag: "Elegant Moments",
-        title: "International & Destination Events Planner",
-        description:
-          "o matter your dreams - we can assist you in planning your <span>weddings - events</span>",
-      },
-      {
         image: dekoEventsPhoto(40).src,
         tag: "Luxury Experience",
         title: "We Make Your Event Dreams Come",
