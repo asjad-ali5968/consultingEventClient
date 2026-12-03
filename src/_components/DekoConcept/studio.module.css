@@ -33,7 +33,7 @@
 
 .experience { background: var(--paper); }
 .pin { display: grid; align-items: center; padding-block: clamp(5.5rem, 12vh, 8rem) 3rem; }
-.experience[data-animated] { height: 420svh; }
+.experience[data-animated] { height: 300svh; }
 .experience[data-animated] .pin { position: sticky; top: 0; min-height: 100svh; }
 .experienceInner { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.45fr); align-items: center; gap: 2%; }
 .experienceCopy { min-width: 0; }
@@ -96,7 +96,7 @@
 .quote:hover { background: #e8ede5; }
 
 @media (max-width: 799px) {
-  .experience[data-animated] { height: 290svh; }
+  .experience[data-animated] { height: 240svh; }
   .experienceInner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .pin { padding-block: 5.25rem 1.5rem; }
   .stageColumn { width: min(100%, 36rem, 65svh); justify-self: center; }

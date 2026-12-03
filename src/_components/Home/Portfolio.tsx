@@ -29,7 +29,7 @@ export default function Portfolio({ data }: PortfolioProps) {
           {data.items.map((item) => (
             <article
               key={item.image}
-              className="group h-[420px] perspective-distant"
+              className="group h-[360px] perspective-distant sm:h-[400px] lg:h-[420px]"
             >
               <div className="relative h-full w-full rounded-[2px] transform-3d transition-transform duration-700 group-hover:transform-[rotateY(180deg)]">
                 <div className="absolute inset-0 overflow-hidden backface-hidden">
@@ -50,13 +50,13 @@ export default function Portfolio({ data }: PortfolioProps) {
 
                 <div className="absolute inset-0 flex backface-hidden transform-[rotateY(180deg)]">
                   <div className="flex h-full w-full flex-col justify-between bg-[#7b8877] p-8 text-white transform-3d">
-                    <div className="transform-[translate3d(-100px,0,20px)] opacity-85 transition-all duration-900 ease-out group-hover:transform-[translate3d(0,0,34px)] group-hover:opacity-100">
+                    <div className="opacity-85 transition-all duration-900 ease-out group-hover:opacity-100 md:transform-[translate3d(-100px,0,20px)] md:group-hover:transform-[translate3d(0,0,34px)]">
                       <p className="mt-6 max-w-[30ch] font-sans text-[18px] text-white/95">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className=" font-sans text-lg leading-9 text-white/95 transform-[translate3d(-126px,0,12px)] opacity-80 transition-all delay-75 duration-700 ease-out group-hover:transform-[translate3d(0,0,24px)] group-hover:opacity-100">
+                    <div className="font-sans text-lg leading-9 text-white/95 opacity-80 transition-all delay-75 duration-700 ease-out group-hover:opacity-100 md:transform-[translate3d(-126px,0,12px)] md:group-hover:transform-[translate3d(0,0,24px)]">
                       <a
                         href={item.ctaHref}
                         className="mt-8 inline-block border-b border-white pb-1 text-[15px] leading-none"

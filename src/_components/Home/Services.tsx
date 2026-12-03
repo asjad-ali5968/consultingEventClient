@@ -140,8 +140,10 @@ export default function Services({
               return (
                 <article
                   key={service.image}
-                  className={`group relative h-[447px] overflow-hidden ${
-                    servicesPage ? "" : "shrink-0"
+                  className={`group relative overflow-hidden ${
+                    servicesPage
+                      ? "h-[447px]"
+                      : "h-[360px] shrink-0 sm:h-[400px] lg:h-[447px]"
                   }`}
                   style={
                     servicesPage

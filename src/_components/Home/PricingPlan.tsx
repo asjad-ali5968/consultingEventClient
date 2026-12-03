@@ -60,7 +60,7 @@ export default function PricingPlan({ data }: PricingPlanProps) {
             <h2 className="mt-1 text-4xl text-black md:text-[52px]">
               {data.heading.title}{" "}
               <span
-                className="ml-3 inline-block align-middle text-[72px] leading-none font-medium"
+                className="ml-1 inline-block align-middle text-[44px] leading-none font-medium sm:ml-3 sm:text-[58px] md:text-[72px]"
                 style={{ fontFamily: "var(--font-league-script), cursive" }}
               >
                 {data.heading.scriptWord}
@@ -84,7 +84,7 @@ export default function PricingPlan({ data }: PricingPlanProps) {
           onTouchMove={(e) => onPointerMove(e.touches[0].clientX)}
           onTouchEnd={onPointerUp}
         >
-          <div className="relative h-[600px] w-full max-w-[800px] overflow-hidden">
+          <div className="relative h-[400px] w-full max-w-[800px] overflow-hidden sm:h-[480px] md:h-[600px]">
             <AnimatePresence custom={direction} initial={false} mode="wait">
               <motion.div
                 key={`image-${activePlan}`}
