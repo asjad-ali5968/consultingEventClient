@@ -50,7 +50,7 @@ export default function RootLayout({
   console.log("sd");
   return (
     <html
-      lang="en"
+      lang="de"
       className={cn(
         "h-full",
         "antialiased",

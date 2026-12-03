@@ -8,9 +8,9 @@ type PortfolioProps = {
 
 export default function Portfolio({ data }: PortfolioProps) {
   return (
-    <section className="bg-[#efefef] px-6 py-24">
-      <div className="mx-auto w-full max-w-6xl">
-        <div>
+    <section className="flex min-h-[95vh] items-center bg-[#efefef] px-6 py-24">
+      <div className="mx-auto w-full max-w-6xl ">
+        <div className="mb-10">
           <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-black/70">
             {data.eyebrow}
           </p>

@@ -15,8 +15,8 @@ export default function PortfolioPage() {
     <>
       <PortfolioHero slides={heroSlides} />
       <PortfolioMasonry data={masonry} />
-      <StudioHighlights data={getStudioHighlights(t)} />
-      <PortfolioNewsletter data={newsletter} />
+      {/* <StudioHighlights data={getStudioHighlights(t)} />
+      <PortfolioNewsletter data={newsletter} /> */}
     </>
   );
 }

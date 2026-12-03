@@ -25,9 +25,9 @@ function subscribe(notify: () => void) {
 function readLanguage(): Language {
   if (unsavedLanguage) return unsavedLanguage;
   try {
-    return localStorage.getItem(storageKey) === "de" ? "de" : "en";
+    return localStorage.getItem(storageKey) === "en" ? "en" : "de";
   } catch {
-    return "en";
+    return "de";
   }
 }
 
@@ -42,7 +42,7 @@ function setLanguage(language: Language) {
 }
 
 export function useSiteLanguage() {
-  const language = useSyncExternalStore(subscribe, readLanguage, (): Language => "en");
+  const language = useSyncExternalStore(subscribe, readLanguage, (): Language => "de");
   return { language, t: translations[language] };
 }
 

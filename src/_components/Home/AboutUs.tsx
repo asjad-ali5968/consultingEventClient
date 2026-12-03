@@ -13,7 +13,7 @@ export default function AboutUs({ data }: AboutUsProps) {
     .filter(Boolean);
 
   return (
-    <section className="overflow-x-clip bg-[#f3f3f1] px-6 py-24">
+    <section className="overflow-x-clip bg-[#f3f3f1] px-6 py-24  min-h-[95vh]">
       <div className="mx-auto grid w-full max-w-6xl gap-14 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="font-sans text-[12px] uppercase tracking-[0.38em] text-black">
