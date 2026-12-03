@@ -48,6 +48,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  console.log("hall");
   return (
     <html
       lang="en"
@@ -73,6 +74,7 @@ export default function RootLayout({
         <LoaderGateProvider>
           <FirstVisitLoader />
           <Navbar />
+
           <main className="flex-1">{children}</main>
           <Footer />
         </LoaderGateProvider>
