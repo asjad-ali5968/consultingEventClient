@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import PortfolioHero from "@/_components/Home/PortfolioHero";
 import ContactDetails from "@/_components/Contact/ContactDetails";
 import ContactMap from "@/_components/Contact/ContactMap";
@@ -15,11 +17,19 @@ import {
   newsletter,
 } from "@/helper/contactData";
 
+function ContactWithDesign() {
+  const params = useSearchParams();
+  return <ContactDetails data={contactDetailsData} subject={params.get("subject")?.slice(0, 160)}
+    message={params.get("message")?.slice(0, 1200)} />;
+}
+
 export default function ContactPage() {
   return (
     <>
       <PortfolioHero slides={heroSlides} />
-      <ContactDetails data={contactDetailsData} />
+      <Suspense fallback={<ContactDetails data={contactDetailsData} />}>
+        <ContactWithDesign />
+      </Suspense>
       <ContactMap data={contactMapData} />
       <ContactFaq data={contactFaqData} />
       <PortfolioNewsletter data={newsletter} />

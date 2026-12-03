@@ -2,7 +2,7 @@ import AboutUs from "@/_components/Home/AboutUs";
 import Hero from "@/_components/Home/Hero";
 import Reviews from "@/_components/Home/Reviews";
 import Services from "@/_components/Home/Services";
-import WhatWeDo from "@/_components/Home/WhatWeDo";
+import DecorationStudio from "@/_components/DekoConcept/DecorationStudio";
 
 import Portfolio from "@/_components/Home/Portfolio";
 import ParallaxVideo from "@/_components/Home/ParallaxVideo";
@@ -15,26 +15,23 @@ import {
   pricingPlanData,
   reviewsData,
   servicesData,
-  whatWeDoData,
 } from "@/helper/homeData";
-import PortfolioNewsletter from "@/_components/Home/PortfolioNewsletter";
-import { portfolioNewsletterData } from "@/helper/aboutData";
 
 import { contactFaqData } from "@/helper/aboutData";
 import ContactFaq from "@/_components/Contact/ContactFaq";
 export default function Home() {
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
       <Hero slides={heroData.slides} />
-      <WhatWeDo data={whatWeDoData} />
-      <Services data={servicesData} />
-      <Reviews data={reviewsData} />
-      <AboutUs data={aboutUsData} />
-      <ContactFaq data={contactFaqData} />
-      <Portfolio data={portfolioData} />
-      <ParallaxVideo data={parallaxVideoData} />
-      <PricingPlan data={pricingPlanData} />
-      <PortfolioNewsletter data={portfolioNewsletterData} />
+      <DecorationStudio>
+        <Services data={servicesData} />
+        <Reviews data={reviewsData} />
+        <AboutUs data={aboutUsData} />
+        <ContactFaq data={contactFaqData} />
+        <Portfolio data={portfolioData} />
+        <ParallaxVideo data={parallaxVideoData} />
+        <PricingPlan data={pricingPlanData} />
+      </DecorationStudio>
       {/* <PortfolioClients data={portfolioClientsData} /> */}
     </div>
   );

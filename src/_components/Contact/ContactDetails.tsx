@@ -4,9 +4,11 @@ import type { ContactDetailsData } from "@/types/contact";
 
 type ContactDetailsProps = {
   data: ContactDetailsData;
+  subject?: string;
+  message?: string;
 };
 
-export default function ContactDetails({ data }: ContactDetailsProps) {
+export default function ContactDetails({ data, subject, message }: ContactDetailsProps) {
   return (
     <section
       className={`relative z-20 px-6 py-20 md:py-24 bg-white`}
@@ -70,7 +72,7 @@ export default function ContactDetails({ data }: ContactDetailsProps) {
             {data.right.description}
           </p>
 
-          <form className="mt-8">
+          <form id="contact-form" className="mt-8 scroll-mt-28">
             <div className="grid gap-3 sm:grid-cols-2">
               <input
                 type="text"
@@ -90,12 +92,14 @@ export default function ContactDetails({ data }: ContactDetailsProps) {
               <input
                 type="text"
                 placeholder={data.right.form.placeholders.subject}
+                defaultValue={subject}
                 className="h-12 border border-black/70 bg-transparent px-4 text-sm text-black outline-none transition-colors placeholder:text-black/70 focus:border-black"
               />
             </div>
 
             <textarea
               placeholder={data.right.form.placeholders.message}
+              defaultValue={message}
               rows={6}
               className="mt-3 w-full resize-none border border-black/70 bg-transparent px-4 py-3 text-sm text-black outline-none transition-colors placeholder:text-black/70 focus:border-black"
             />
