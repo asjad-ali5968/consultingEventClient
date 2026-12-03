@@ -20,7 +20,7 @@ export default function AboutUs({ data }: AboutUsProps) {
             {data.eyebrow}
           </p>
           <h2 className="mt-3 text-[52px] leading-none text-black">
-            {data.heading.title}
+            {data.heading.title}{" "}
             <span
               className="ml-6 mt-3 inline-block text-[48px] leading-none font-semibold align-middle sm:ml-20 sm:text-[56px] lg:ml-48 lg:text-[64px]"
               style={{ fontFamily: "var(--font-league-script), cursive" }}

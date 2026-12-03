@@ -1,5 +1,3 @@
-export type Language = "en" | "de";
-
 export const palettes = [
   { id: "blush", name: "Blush Romance", colors: ["#c78386", "#ebc0b3", "#f2dfd0"] },
   { id: "champagne", name: "Champagne Elegance", colors: ["#ad8352", "#d8b990", "#f2e3ca"] },
@@ -10,7 +8,6 @@ export const palettes = [
 
 export const copy = {
   en: {
-    language: "Section language",
     experienceTag: "The Experience", experience: ["Watch the Magic", "Happen."],
     beats: ["It starts with an idea.", "Every detail matters.", "A little imagination.", "A moment to remember."],
     sceneLabel: "Illustrative celebration with a balloon arch, flowers and illuminated numbers", lettering: "For you",
@@ -24,7 +21,6 @@ export const copy = {
     quote: "Request a Personalised Quote", quoteSubject: "Décor enquiry",
   },
   de: {
-    language: "Sprache der Abschnitte",
     experienceTag: "Das Erlebnis", experience: ["So entsteht", "Magie."],
     beats: ["Alles beginnt mit einer Idee.", "Jedes Detail zählt.", "Ein bisschen Fantasie.", "Ein Moment, der bleibt."],
     sceneLabel: "Illustrative Dekoration mit Ballonbogen, Blumen und beleuchteten Zahlen", lettering: "Für dich",

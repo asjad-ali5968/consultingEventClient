@@ -50,7 +50,7 @@ export default function PortfolioNewsletter({
               method={data.form.method}
             >
               <label className="block">
-                <span className="sr-only">Full Name</span>
+                <span className="sr-only">{data.form.fields.name.placeholder}</span>
                 <input
                   type="text"
                   name="name"
@@ -61,7 +61,7 @@ export default function PortfolioNewsletter({
               </label>
 
               <label className="block">
-                <span className="sr-only">Email Address</span>
+                <span className="sr-only">{data.form.fields.email.placeholder}</span>
                 <input
                   type="email"
                   name="email"

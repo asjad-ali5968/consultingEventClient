@@ -4,29 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { copy, palettes, type Language } from "./content";
+import { copy, palettes } from "./content";
+import { LanguageSwitch, useSiteLanguage } from "../SiteLanguage";
 import { decorDesigns, DesignerPreview, designThumbnail } from "./DesignerPreview";
 import { animateAssembly, BalloonArch, FlowerArrangement } from "./SceneAssembly";
 import { useDesignerSelection } from "./useDesignerSelection";
 import styles from "./studio.module.css";
 
-type LanguageProps = { language: Language; onLanguage: (language: Language) => void };
-
-function SectionLabel({ title, language, onLanguage }: LanguageProps & { title: string }) {
+function SectionLabel({ title }: { title: string }) {
   return (
     <div className={styles.labelRow}>
       <p className={styles.eyebrow}>{title}</p>
-      <div className={styles.languages} role="group" aria-label={copy[language].language}>
-        {(["en", "de"] as const).map((code) => (
-          <button key={code} type="button" lang={code} aria-label={code === "en" ? "English" : "Deutsch"}
-            aria-pressed={language === code} onClick={() => onLanguage(code)}>{code.toUpperCase()}</button>
-        ))}
-      </div>
+      <LanguageSwitch className={styles.languages} />
     </div>
   );
 }
 
-function Experience({ language, onLanguage }: LanguageProps) {
+function Experience() {
+  const { language } = useSiteLanguage();
   const section = useRef<HTMLElement>(null);
   const [beat, setBeat] = useState(0);
   const t = copy[language];
@@ -53,7 +48,7 @@ function Experience({ language, onLanguage }: LanguageProps) {
       <div className={styles.pin}>
         <div className={styles.experienceInner}>
           <div className={styles.experienceCopy}>
-            <SectionLabel title={t.experienceTag} language={language} onLanguage={onLanguage} />
+            <SectionLabel title={t.experienceTag} />
             <h2 id="deko-experience-title" className={styles.title}>{t.experience[0]} <em>{t.experience[1]}</em></h2>
             <p className={styles.beat} key={beat}>{t.beats[beat]}</p>
           </div>
@@ -73,7 +68,8 @@ function Experience({ language, onLanguage }: LanguageProps) {
   );
 }
 
-function CelebrationDesigner({ language, onLanguage }: LanguageProps) {
+function CelebrationDesigner() {
+  const { language } = useSiteLanguage();
   const t = copy[language];
   const { style, palette, selectDesign } = useDesignerSelection();
   const [event, setEvent] = useState(0);
@@ -90,7 +86,7 @@ function CelebrationDesigner({ language, onLanguage }: LanguageProps) {
     <section id="designer" lang={language} className={`${styles.studio} ${styles.designer}`} aria-labelledby="deko-designer-title">
       <div className={styles.designerInner}>
         <div className={styles.designerHeading}>
-          <SectionLabel title={t.designerTag} language={language} onLanguage={onLanguage} />
+          <SectionLabel title={t.designerTag} />
           <h2 id="deko-designer-title" className={styles.title}>{t.designer[0]} <em>{t.designer[1]}</em></h2>
           <p className={styles.intro}>{t.intro}</p>
         </div>
@@ -150,12 +146,11 @@ function CelebrationDesigner({ language, onLanguage }: LanguageProps) {
 }
 
 export default function DecorationStudio({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
   return (
     <>
-      <Experience language={language} onLanguage={setLanguage} />
+      <Experience />
       {children}
-      <CelebrationDesigner language={language} onLanguage={setLanguage} />
+      <CelebrationDesigner />
     </>
   );
 }

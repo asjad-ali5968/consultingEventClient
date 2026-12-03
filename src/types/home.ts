@@ -39,15 +39,9 @@ export type ServicesData = {
   itemCtaLabel: string;
 };
 
-export type ReviewItem = {
-  name: string;
-  message: string;
-};
-
-export type ReviewsData = {
+export type StudioHighlightsData = {
   backgroundImage: string;
-  starsText: string;
-  items: ReviewItem[];
+  items: { title: string; description: string }[];
 };
 
 export type AboutUsData = {
@@ -83,12 +77,9 @@ export type MoreInfoData = {
 };
 
 export type PortfolioItem = {
-  couple: string;
-  location: string;
+  title: string;
   image: string;
   description: string;
-  planner: string;
-  photographer: string;
   ctaHref: string;
   ctaLabel: string;
 };
@@ -116,8 +107,8 @@ export type ParallaxVideoData = {
 
 export type PricingPlanItem = {
   title: string;
-  price: string;
-  subtitle: string;
+  price?: string;
+  subtitle?: string;
   image: string;
   description: string;
   features: string[];
@@ -135,11 +126,9 @@ export type PricingPlanData = {
 
 export type HomePageData = {
   heroData: HeroData;
-  whatWeDoData: WhatWeDoData;
   servicesData: ServicesData;
-  reviewsData: ReviewsData;
+  highlights: StudioHighlightsData;
   aboutUsData: AboutUsData;
-  moreInfoData: MoreInfoData;
   portfolioData: PortfolioData;
   parallaxVideoData: ParallaxVideoData;
   pricingPlanData: PricingPlanData;

@@ -1,4 +1,5 @@
-import { Headset, Mail, MapPin } from "lucide-react";
+import { MessageCircle, MapPin } from "lucide-react";
+import { instagramUrl } from "@/helper/dekoBrand";
 
 import type { ContactDetailsData } from "@/types/contact";
 
@@ -22,26 +23,14 @@ export default function ContactDetails({ data, subject, message }: ContactDetail
 
           <div className="mt-10 space-y-10 text-black/90">
             <div className="flex items-start gap-4">
-              <Headset className="mt-1 shrink-0 text-black/70" size={24} />
+              <MessageCircle className="mt-1 shrink-0 text-black/70" size={24} />
               <div>
                 <p className="text-sm text-black/70">
-                  {data.left.items.phone.label}
+                  {data.left.items.instagram.label}
                 </p>
-                <p className="mt-1 text-2xl leading-none">
-                  {data.left.items.phone.value}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Mail className="mt-1 shrink-0 text-black/70" size={24} />
-              <div>
-                <p className="text-sm text-black/70">
-                  {data.left.items.email.label}
-                </p>
-                <p className="mt-1 text-2xl leading-none">
-                  {data.left.items.email.value}
-                </p>
+                <a href={instagramUrl} className="mt-1 inline-block break-all text-xl underline-offset-4 hover:underline">
+                  {data.left.items.instagram.value}
+                </a>
               </div>
             </div>
 

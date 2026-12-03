@@ -25,7 +25,7 @@ export default function ParallaxVideo({ data }: ParallaxVideoProps) {
             {data.tag}
           </p>
           <h2 className="mt-2 text-4xl leading-tight md:text-6xl">
-            {data.heading.title}
+            {data.heading.title}{" "}
             <span
               className="ml-3 inline-block align-baseline text-[64px] leading-none font-medium md:text-[92px]"
               style={{ fontFamily: "var(--font-league-script), cursive" }}
@@ -52,7 +52,7 @@ export default function ParallaxVideo({ data }: ParallaxVideoProps) {
       </div>
       {isPlaying ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
-          <div className="relative w-full max-w-[900px] overflow-hidden rounded-2xl border border-white/30 shadow-2xl">
+          <div className="relative w-fit max-w-full overflow-hidden rounded-2xl border border-white/30 shadow-2xl">
             <button
               type="button"
               onClick={() => setIsPlaying(false)}
@@ -63,7 +63,8 @@ export default function ParallaxVideo({ data }: ParallaxVideoProps) {
             </button>
             <video
               src={videoSrc}
-              className="aspect-video w-full bg-black object-cover"
+              poster={data.backgroundImage}
+              className="block h-auto max-h-[82svh] w-auto max-w-full bg-black object-contain"
               controls
               autoPlay
               playsInline

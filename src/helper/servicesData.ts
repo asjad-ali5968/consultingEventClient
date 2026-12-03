@@ -1,142 +1,36 @@
+import type { Translate } from "@/_components/SiteLanguage";
+import type { ServicesData } from "@/types/home";
 import type { ServicesPageData } from "@/types/services";
-import { dekoEventsPhoto } from "@/helper/dekoEventsPhotos";
+import { dekoEventsPhoto } from "./dekoEventsPhotos";
+import { clients, getFaq, getNewsletter } from "./sharedContent";
 
-const photoSrc = (photoNumber: number) => dekoEventsPhoto(photoNumber).src;
+const photoSrc = (number: number) => dekoEventsPhoto(number).src;
 
-export const servicesPageData: ServicesPageData = {
-  heroSlides: [
-    {
-      image: "/sliderImag/hero1.webp",
-      tag: "Our Services",
-      title: "Birthday & Event Planner For Colorful Couples",
-      description:
-        "We would love to meet up and chat about how we can make <span>your dream</span> Event happen!",
-    },
-  ],
-  servicesData: {
-    eyebrow: "The Experience",
-    heading: {
-      title: "Explore",
-      scriptWord: "Services",
-    },
-    description:
-      "Professional wedding and event planning with thoughtful styling, creative direction, and seamless execution for every celebration. Explore our services to find the perfect fit for your next event.",
+export function getServices(t: Translate): ServicesData {
+  return {
+    eyebrow: t("The experience", "Das Erlebnis"),
+    heading: { title: t("Explore our", "Unsere"), scriptWord: t("services", "Leistungen") },
+    description: t("Discover balloon installations, party backdrops and personalised details for your celebration.",
+      "Entdecke Balloninstallationen, Fotokulissen und persönliche Details für dein Fest."),
     items: [
-      {
-        title: "Outdoor",
-        accent: "Décor",
-        image: photoSrc(43),
-        gallery: [46, 38, 32, 24, 1, 81].map(photoSrc),
-      },
-      {
-        title: "Birthday",
-        accent: "Event",
-        image: photoSrc(19),
-        gallery: [photoSrc(24)],
-      },
-      { title: "Balloon", accent: "Décor", image: photoSrc(34) },
-      { title: "Indoor", accent: "Décor", image: photoSrc(38) },
-      { title: "Personalized", accent: "Add-on", image: photoSrc(54) },
-      { title: "Wedding", accent: "Décor", image: photoSrc(66) },
-      { title: "Balloon", accent: "Hamper", image: photoSrc(170) },
+      { title: t("Garden", "Deko im"), accent: t("décor", "Garten"), image: photoSrc(1), gallery: [46, 38, 32, 24, 43, 81].map(photoSrc) },
+      { title: t("Birthday", "Zum"), accent: t("parties", "Geburtstag"), image: photoSrc(19), gallery: [photoSrc(24)] },
+      { title: t("Balloon", "Dekoration mit"), accent: t("décor", "Ballons"), image: photoSrc(34) },
+      { title: t("Indoor", "Deko für"), accent: t("décor", "Innenräume"), image: photoSrc(38) },
+      { title: t("Personalised", "Persönliche"), accent: t("details", "Details"), image: photoSrc(54) },
+      { title: t("Wedding", "Zur"), accent: t("décor", "Hochzeit"), image: photoSrc(66) },
+      { title: t("Balloon", "Geschenke mit"), accent: t("gifts", "Ballons"), image: photoSrc(170) },
     ],
-    itemCtaLabel: "Explore More →",
-  },
-  reviewsData: {
-    backgroundImage: "/review.webp",
-    starsText: "★★★★★",
-    items: [
-      {
-        name: "L. Mata",
-        message:
-          "Lia is communicative, reasonably priced & most of all she delivered as expected. Love the balloons!! Will def book her again for my next event. Thanks Lia!!",
-      },
-      {
-        name: "M.Austin",
-        message:
-          "Beasty Events Decor should be your first stop for any event. They are extremely professional and patient with their clients (my experiences has always been top tier). The work load and effort that is put into the work was definitely worth my coins. Stay bless and continue to Beasty Events Decor.",
-      },
-      {
-        name: "Pedro Lawrence",
-        message:
-          "I honestly have to admit I was not sure what to expect at first, but after my experience, it was nothing short of amazing. From the hospitality to pricing, the quality of service was very impressive. Everything was really great. I recommend it to anyone. You will not be disappointed.",
-      },
-    ],
-  },
-  contactFaqData: {
-    eyebrow: "FAQs",
-    heading: { title: "Event", scriptWord: "Questions" },
-    description:
-      "Here are common questions clients ask before planning birthdays and private events. Tap a question to view details and compare your options quickly.",
-    items: [
-      {
-        question: "How early should I book you for a birthday event?",
-        answer:
-          "For most birthday events, booking 4 to 8 weeks in advance works best. For milestone birthdays or peak weekends, 2 to 3 months ahead is ideal.",
-      },
-      {
-        question:
-          "Can you manage both decor and vendor coordination for events?",
-        answer:
-          "Yes. We can handle decor planning, styling setup, and vendor coordination so your timeline, theme, and logistics stay aligned from start to finish.",
-      },
-      {
-        question: "What is the best way to plan a last-minute event?",
-        answer:
-          "Focus on guest count, venue, and one clear theme first. We then prioritize high-impact decor elements and a simplified execution plan to deliver on time.",
-      },
-      {
-        question: "Do you offer custom themes for kids and adult birthdays?",
-        answer:
-          "Absolutely. We design custom concepts for kids, teens, and adult birthdays, including color palettes, backdrops, table styling, and photo-focused decor moments.",
-      },
-      {
-        question: "Can you work within a fixed event budget?",
-        answer:
-          "Yes. We build a decor plan around your target budget and suggest where to invest most for visual impact while keeping the full setup cost-efficient.",
-      },
-    ],
-  },
-  newsletter: {
-    image: {
-      src: "/service/signup.webp",
-      alt: "Couple holding hands on a bridge",
-    },
-    eyebrow: "Sign Up",
-    heading: {
-      title: "Get Personalized",
-      scriptWord: "Quotation",
-    },
-    description:
-      "For the latest inspiration and insider tips straight to your inbox.",
-    form: {
-      action: "#",
-      method: "post",
-      fields: {
-        name: { placeholder: "Full Name *", autoComplete: "name" },
-        email: { placeholder: "Email Address *", autoComplete: "email" },
-      },
-      submitLabel: "Send",
-    },
-  },
-  clients: {
-    clientLogos: [
-      "/img/clients/1.png",
-      "/img/clients/2.png",
-      "/img/clients/3.png",
-      "/img/clients/4.png",
-      "/img/clients/5.png",
-      "/img/clients/6.png",
-    ],
-    moveIntervalMs: 5000,
-  },
-};
+    itemCtaLabel: t("Explore more →", "Mehr entdecken →"),
+  };
+}
 
-export const {
-  heroSlides,
-  servicesData,
-  reviewsData,
-  contactFaqData,
-  newsletter,
-  clients,
-} = servicesPageData;
+export function getServicesPage(t: Translate): ServicesPageData {
+  return {
+    heroSlides: [{
+      image: photoSrc(16), tag: t("Our services", "Unsere Leistungen"), title: t("Décor for your celebration", "Dekoration für dein Fest"),
+      description: t("From balloon garlands to a backdrop with <span>your name</span>.", "Von der Ballongirlande bis zur Kulisse mit <span>deinem Namen</span>."),
+    }],
+    servicesData: getServices(t), contactFaqData: getFaq(t), newsletter: getNewsletter(t, photoSrc(34)), clients,
+  };
+}

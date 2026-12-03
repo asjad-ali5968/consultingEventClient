@@ -15,7 +15,7 @@ export default function Portfolio({ data }: PortfolioProps) {
             {data.eyebrow}
           </p>
           <h2 className="mt-1 text-4xl text-black md:text-[44px]">
-            {data.heading.title}
+            {data.heading.title}{" "}
             <span
               className="ml-3 inline-block align-middle text-[62px] leading-none font-semibold"
               style={{ fontFamily: "var(--font-league-script), cursive" }}
@@ -26,16 +26,16 @@ export default function Portfolio({ data }: PortfolioProps) {
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {data.items.map((item, index) => (
+          {data.items.map((item) => (
             <article
-              key={item.couple || item.image || `portfolio-item-${index}`}
+              key={item.image}
               className="group h-[420px] perspective-distant"
             >
               <div className="relative h-full w-full rounded-[2px] transform-3d transition-transform duration-700 group-hover:transform-[rotateY(180deg)]">
                 <div className="absolute inset-0 overflow-hidden backface-hidden">
                   <Image
                     src={item.image}
-                    alt={`${item.couple} wedding`}
+                    alt={item.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     className="object-cover"
@@ -43,7 +43,7 @@ export default function Portfolio({ data }: PortfolioProps) {
                   <div className="absolute inset-0 bg-linear-to-t from-black/45 via-black/10 to-transparent" />
                   <div className="absolute right-3 bottom-8 text-center text-white">
                     <p className="mt-1 font-sans font-bold text-[18px] leading-none text-white transform-gpu transition-transform duration-500 ease-out group-hover:translate-x-4 group-hover:translate-z-[18px]">
-                      {item.location}
+                      {item.title}
                     </p>
                   </div>
                 </div>
@@ -57,8 +57,6 @@ export default function Portfolio({ data }: PortfolioProps) {
                     </div>
 
                     <div className=" font-sans text-lg leading-9 text-white/95 transform-[translate3d(-126px,0,12px)] opacity-80 transition-all delay-75 duration-700 ease-out group-hover:transform-[translate3d(0,0,24px)] group-hover:opacity-100">
-                      <p>Wedding Planner : {item.planner}</p>
-                      <p>Photographer : {item.photographer}</p>
                       <a
                         href={item.ctaHref}
                         className="mt-8 inline-block border-b border-white pb-1 text-[15px] leading-none"

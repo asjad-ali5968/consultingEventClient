@@ -4,24 +4,18 @@ import Link from "next/link";
 import Image from "next/image";
 import TextPressure from "@/helper/TextPressure";
 import { useEffect, useRef, useState } from "react";
+import { useSiteLanguage } from "../SiteLanguage";
+import { brandLogo, brandName, instagramHandle, instagramUrl } from "@/helper/dekoBrand";
 
 const exploreLinks = [
-  { label: "Our Work", href: "/portfolio" },
-  { label: "About Us", href: "#" },
-  { label: "Shop", href: "#" },
-  { label: "Reach Out", href: "#" },
-];
-
-const followLinks = [
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/beastyeventsdecor_and_more/",
-  },
-  { label: "LinkedIn", href: "#" },
-  { label: "Facebook", href: "#" },
+  { label: "Our work", de: "Unsere Arbeiten", href: "/portfolio" },
+  { label: "About us", de: "Über uns", href: "/about" },
+  { label: "Services", de: "Leistungen", href: "/services" },
+  { label: "Design your celebration", de: "Dein Fest gestalten", href: "/#designer" },
 ];
 
 export default function Footer() {
+  const { t } = useSiteLanguage();
   const [footerHeight, setFooterHeight] = useState(0);
   const footerRef = useRef<HTMLElement>(null);
 
@@ -61,7 +55,7 @@ export default function Footer() {
           <div className="mx-auto w-full max-w-7xl">
             <div style={{ position: "relative", height: "90px" }}>
               <TextPressure
-                text="Book Your Next Event with Us!"
+                text={t("Plan your event with Gessica", "Plane dein Fest mit Gessica")}
                 flex
                 alpha={false}
                 stroke={false}
@@ -74,22 +68,15 @@ export default function Footer() {
               />
             </div>
 
-            <div className="mt-0 overflow-visible rounded-[22px] bg-[#ffffff] p-2 md:mt-6 md:p-3">
-              <div className="relative mx-auto mb-0 h-[250px] w-full max-w-[980px] md:mb-0 md:-mt-30 md:h-[380px]">
-                <Image
-                  src="/logo/illustration.webp"
-                  alt="Decor team"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 980px"
-                  className="object-contain object-center mt-3"
-                />
-              </div>
-            </div>
+            <Link href="/" className="mt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 rounded-[22px] bg-white p-6 text-center text-[#4f584f] md:mt-6">
+              <Image src={brandLogo} alt="" width={128} height={128} unoptimized className="size-24 rounded-full md:size-32" />
+              <span className="font-serif text-3xl md:text-5xl">{brandName}</span>
+            </Link>
 
             <div className="mt-7 grid gap-8 border-t border-[#ffffff] pt-6 font-sans md:grid-cols-3">
               <div>
                 <h3 className="text-3xl leading-none uppercase text-[#ffffff] font-bold">
-                  Explore
+                  {t("Explore", "Entdecken")}
                 </h3>
                 <ul className="mt-4 space-y-2 text-sm uppercase tracking-[0.06em] text-[#ffffff]">
                   {exploreLinks.map((link) => (
@@ -98,7 +85,7 @@ export default function Footer() {
                         href={link.href}
                         className="transition-colors hover:text-white"
                       >
-                        {link.label}
+                        {t(link.label, link.de)}
                       </Link>
                     </li>
                   ))}
@@ -107,46 +94,27 @@ export default function Footer() {
 
               <div>
                 <h3 className="text-3xl leading-none uppercase text-[#ffffff] font-bold">
-                  Follow
+                  {t("Follow", "Folgen")}
                 </h3>
-                <ul className="mt-4 space-y-2 text-sm uppercase tracking-[0.06em] text-[#ffffff]">
-                  {followLinks.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        target={
-                          link.href.startsWith("http") ? "_blank" : undefined
-                        }
-                        rel={
-                          link.href.startsWith("http")
-                            ? "noreferrer"
-                            : undefined
-                        }
-                        className="transition-colors hover:text-white"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <a href={instagramUrl} className="mt-4 inline-block text-sm underline-offset-4 hover:underline">Instagram · {instagramHandle}</a>
               </div>
 
               <div>
                 <h3 className="text-3xl leading-none uppercase text-[#ffffff] font-bold">
-                  Contact
+                  {t("Contact", "Kontakt")}
                 </h3>
                 <p className="mt-4 text-sm uppercase tracking-[0.06em] text-[#ffffff]/85">
-                  doradesignllc@gmail.com
+                  Wülfrath · NRW
                 </p>
                 <p className="mt-2 text-sm uppercase tracking-[0.06em] text-[#ffffff]/85">
-                  111-111-1111
+                  <Link href="/contact" className="underline-offset-4 hover:underline">{t("Enquiries & bookings", "Anfrage & Buchung")}</Link>
                 </p>
               </div>
             </div>
 
             <div className="mt-7 flex pb-0 flex-wrap items-center justify-between gap-3 border-t border-[#ffffff]/25 pt-4 font-sans text-sm text-[#ffffff]">
-              <p>© 2025 Dora’s Designs, LLC™ All Rights Reserved.</p>
-              <p>Site by OZE DEVS</p>
+              <p>© {new Date().getFullYear()} {brandName}</p>
+              <p>{t("Site by", "Website von")} OZE DEVS</p>
             </div>
           </div>
         </footer>

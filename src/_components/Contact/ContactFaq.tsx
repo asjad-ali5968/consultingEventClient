@@ -12,7 +12,7 @@ export default function ContactFaq({ data }: ContactFaqProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-[#748173] px-6 py-20 md:py-24">
+    <section id="faq" className="scroll-mt-20 bg-[#748173] px-6 py-20 md:py-24">
       <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="text-white">
           <p className="font-sans text-[11px] uppercase tracking-[0.42em] text-white/80">
@@ -22,7 +22,7 @@ export default function ContactFaq({ data }: ContactFaqProps) {
             className="mt-3 text-[42px] leading-[0.95] text-white md:text-[56px]"
             style={{ fontFamily: "var(--font-playfair-display), serif" }}
           >
-            {data.heading.title}
+            {data.heading.title}{" "}
             <span
               className="ml-2 inline-block text-[58px] md:text-[78px]"
               style={{ fontFamily: "var(--font-league-script), cursive" }}

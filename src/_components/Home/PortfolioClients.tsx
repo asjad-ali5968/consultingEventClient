@@ -30,7 +30,7 @@ export default function PortfolioClients({ data }: PortfolioClientsProps) {
     scheduleNextMove();
 
     return () => window.clearTimeout(timeoutId);
-  }, []);
+  }, [data.clientLogos.length, data.moveIntervalMs]);
 
   return (
     <section className="relative z-20 overflow-hidden bg-[#7f8880] py-4 md:py-5">
@@ -48,7 +48,7 @@ export default function PortfolioClients({ data }: PortfolioClientsProps) {
               >
                 <Image
                   src={logo}
-                  alt="Client logo"
+                  alt=""
                   width={180}
                   height={90}
                   className="h-auto w-auto max-h-[64px] object-contain opacity-85"

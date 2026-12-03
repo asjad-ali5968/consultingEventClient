@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
 import type { HeroSlide } from "@/types/home";
+import { useSiteLanguage } from "../SiteLanguage";
 
 function renderDescription(description: string) {
   const match = description.match(/<span>(.*?)<\/span>/);
@@ -35,6 +36,7 @@ type HeroProps = {
 };
 
 export default function Hero({ slides }: HeroProps) {
+  const { t } = useSiteLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const totalSlides = slides.length;
 
@@ -137,7 +139,7 @@ export default function Hero({ slides }: HeroProps) {
           <button
             type="button"
             onClick={goToPrev}
-            aria-label="Previous slide"
+            aria-label={t("Previous slide", "Vorheriges Bild")}
             className="flex h-10 w-10  justify-center  rounded-full border border-white/50 bg-black/55 text-2xl text-white transition-colors hover:bg-black/75"
           >
             &#8249;
@@ -145,7 +147,7 @@ export default function Hero({ slides }: HeroProps) {
           <button
             type="button"
             onClick={goToNext}
-            aria-label="Next slide"
+            aria-label={t("Next slide", "Nächstes Bild")}
             className="flex h-10 w-10  justify-center rounded-full border border-white/50 bg-black/55 text-2xl text-white transition-colors hover:bg-black/75"
           >
             &#8250;

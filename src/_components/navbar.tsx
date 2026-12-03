@@ -5,28 +5,35 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
+import { brandLogo, brandName } from "@/helper/dekoBrand";
+import { LanguageSwitch, useSiteLanguage } from "./SiteLanguage";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "#" },
-  { label: "Services", href: "#" },
+  { label: "Home", de: "Startseite", href: "/" },
+  { label: "About", de: "Über uns", href: "/about" },
+  { label: "Services", de: "Leistungen", href: "/services" },
   {
-    label: "Event Decor Pakages",
-    href: "#",
+    label: "Décor packages", de: "Dekopakete",
+    href: "/#packages",
     children: [
-      { label: "Balloon Menu", href: "#" },
-      { label: "Personalized Add-Ons", href: "#" },
+      { label: "Balloon décor", de: "Ballondekoration", href: "/services" },
+      { label: "Design your celebration", de: "Dein Fest gestalten", href: "/#designer" },
     ],
   },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Polices & guidelines", href: "#" },
-  { label: "Contact", href: "#" },
+  { label: "Portfolio", de: "Portfolio", href: "/portfolio" },
+  { label: "FAQs", de: "Häufige Fragen", href: "/#faq" },
+  { label: "Contact", de: "Kontakt", href: "/contact" },
 ];
 
 export default function Navbar() {
+  const { language, t } = useSiteLanguage();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,7 +50,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1280) {
         setIsMenuOpen(false);
       }
     };
@@ -55,23 +62,25 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        isScrolled ? "bg-black" : "bg-transparent"
+        isScrolled || isMenuOpen ? "bg-black" : "bg-linear-to-b from-black/55 to-transparent"
       } overflow-x-clip`}
       style={{ fontFamily: "var(--font-playfair-display), serif" }}
     >
-      <nav className="mx-auto flex h-20 w-full max-w-[1500px] items-center justify-between ">
-        <Link href="/" className="shrink-0">
+      <nav aria-label={t("Main navigation", "Hauptnavigation")} className="mx-auto flex h-20 w-full max-w-[1500px] items-center gap-2 px-4 max-[359px]:px-3 sm:gap-5 sm:px-8">
+        <Link href="/" aria-label={brandName} onClick={() => setIsMenuOpen(false)} className="mr-auto flex shrink-0 items-center gap-2 text-white sm:gap-3">
           <Image
-            src="/logo/doraDesign.webp"
-            alt="Beasty Events logo"
-            width={150}
-            height={150}
+            src={brandLogo}
+            alt=""
+            width={56}
+            height={56}
             priority
-            className="mt-3 h-auto w-[115px] object-cover brightness-[100] sm:w-[130px] md:w-[150px] invert-100"
+            unoptimized
+            className="size-12 rounded-full max-[359px]:size-10 sm:size-14"
           />
+          <span className="text-lg sm:text-xl">Deko Events</span>
         </Link>
 
-        <ul className="hidden items-center gap-10 text-[17px] text-white lg:flex">
+        <ul className="hidden items-center gap-6 text-white xl:flex 2xl:gap-9">
           {navItems.map((item) => (
             <li
               key={item.label}
@@ -83,7 +92,7 @@ export default function Navbar() {
                   pathname === item.href ? "text-[#a9bd9eee]" : "text-white"
                 }`}
               >
-                {item.label}
+                {t(item.label, item.de)}
                 {item.children && (
                   <span className="text-xs">
                     <ChevronDown className="h-5 w-5 mt-1" />
@@ -91,7 +100,7 @@ export default function Navbar() {
                 )}
               </Link>
               {item.children && (
-                <div className="invisible absolute left-0 top-full z-50 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full z-50 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="w-56 bg-white py-4 text-black shadow-lg">
                     {item.children.map((child) => (
                       <li key={child.label}>
@@ -103,7 +112,7 @@ export default function Navbar() {
                               : "text-black"
                           }`}
                         >
-                          {child.label}
+                          {t(child.label, child.de)}
                         </Link>
                       </li>
                     ))}
@@ -114,12 +123,13 @@ export default function Navbar() {
           ))}
         </ul>
 
+        <LanguageSwitch className="flex shrink-0 rounded-full border border-white/60 bg-black/45 p-0.5 font-sans text-xs font-semibold tracking-wider text-white [&_button]:min-h-10 [&_button]:min-w-10 [&_button]:cursor-pointer [&_button]:rounded-full [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button[aria-pressed=true]]:bg-white [&_button[aria-pressed=true]]:text-[#384038]" />
         <button
           type="button"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMenuOpen ? t("Close menu", "Menü schließen") : t("Open menu", "Menü öffnen")}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center text-white lg:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center text-white xl:hidden"
         >
           <span className="text-2xl leading-none">
             {isMenuOpen ? "×" : "☰"}
@@ -128,7 +138,7 @@ export default function Navbar() {
       </nav>
 
       {isMenuOpen && (
-        <div className="border-t border-white/15 bg-black/95 px-6 py-5 lg:hidden">
+        <div className="border-t border-white/15 bg-black/95 px-6 py-5 xl:hidden">
           <ul className="flex flex-col gap-4 text-base text-white">
             {navItems.map((item) => (
               <li key={item.label}>
@@ -139,7 +149,7 @@ export default function Navbar() {
                     pathname === item.href ? "text-green-500" : "text-white"
                   }`}
                 >
-                  {item.label}
+                  {t(item.label, item.de)}
                 </Link>
               </li>
             ))}

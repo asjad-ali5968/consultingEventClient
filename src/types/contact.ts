@@ -14,8 +14,7 @@ export type ContactDetailsData = {
   left: {
     title: string;
     items: {
-      phone: ContactDetailsInfoItem;
-      email: ContactDetailsInfoItem;
+      instagram: ContactDetailsInfoItem;
       address: { label: string; lines: string[] };
     };
   };

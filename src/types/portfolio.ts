@@ -1,4 +1,4 @@
-import type { HeroSlide, ReviewsData } from "@/types/home";
+import type { HeroSlide } from "@/types/home";
 import type {
   PortfolioClientsData,
   PortfolioNewsletterData,
@@ -27,7 +27,6 @@ export type PortfolioMasonryData = {
 export type PortfolioPageData = {
   heroSlides: HeroSlide[];
   masonry: PortfolioMasonryData;
-  reviewsData: ReviewsData;
   newsletter: PortfolioNewsletterData;
   clients: PortfolioClientsData;
 };

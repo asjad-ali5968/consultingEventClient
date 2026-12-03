@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { servicesData as defaultServicesData } from "@/helper/homeData";
+import { getServices } from "@/helper/servicesData";
+import { useSiteLanguage } from "../SiteLanguage";
 import type { ServicesData } from "@/types/home";
 
 type ServicesProps = {
@@ -12,9 +13,11 @@ type ServicesProps = {
 };
 
 export default function Services({
-  data = defaultServicesData,
+  data: suppliedData,
   servicesPage = false,
 }: ServicesProps) {
+  const { t } = useSiteLanguage();
+  const data = suppliedData ?? getServices(t);
   const [slidesPerView, setSlidesPerView] = useState(3);
   const [currentPage, setCurrentPage] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
@@ -79,7 +82,7 @@ export default function Services({
               {data.eyebrow}
             </p>
             <h2 className="mt-2 text-4xl text-black md:text-[36px]">
-              {data.heading.title}
+              {data.heading.title}{" "}
               <span
                 className="inline-block text-[58px] leading-none font-semibold ml-5 align-middle"
                 style={{ fontFamily: "var(--font-league-script), cursive" }}
@@ -132,11 +135,11 @@ export default function Services({
             {data.items.map((service) => {
               const title = `${service.title} ${service.accent}`;
               const photos = [service.image, ...(servicesPage ? service.gallery ?? [] : [])];
-              const photoIndex = (photoIndexes[title] ?? 0) % photos.length;
+              const photoIndex = (photoIndexes[service.image] ?? 0) % photos.length;
 
               return (
                 <article
-                  key={title}
+                  key={service.image}
                   className={`group relative h-[447px] overflow-hidden ${
                     servicesPage ? "" : "shrink-0"
                   }`}
@@ -150,7 +153,7 @@ export default function Services({
                 >
                   <Image
                     src={photos[photoIndex]}
-                    alt={photos.length > 1 ? `${title}, photo ${photoIndex + 1}` : title}
+                    alt={photos.length > 1 ? `${title}, ${t("photo", "Foto")} ${photoIndex + 1}` : title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110 rounded-2xl"
@@ -158,15 +161,15 @@ export default function Services({
                   <div className="absolute inset-0 bg-black/35 transition-colors duration-500 group-hover:bg-black/10 rounded-2xl" />
 
                   {photos.length > 1 && (
-                    <div role="group" aria-label={`${title} photos`} className="absolute top-3 right-3 flex items-center rounded-full bg-black/75 text-white">
+                    <div role="group" aria-label={`${t("Photos", "Fotos")} · ${title}`} className="absolute top-3 right-3 flex items-center rounded-full bg-black/75 text-white">
                       {([-1, 1] as const).map((direction) => (
                         <button
                           key={direction}
                           type="button"
-                          aria-label={direction === -1 ? "Previous photo" : "Next photo"}
+                          aria-label={direction === -1 ? t("Previous photo", "Vorheriges Foto") : t("Next photo", "Nächstes Foto")}
                           onClick={() => setPhotoIndexes((previous) => ({
                             ...previous,
-                            [title]: ((previous[title] ?? 0) + direction + photos.length) % photos.length,
+                            [service.image]: ((previous[service.image] ?? 0) + direction + photos.length) % photos.length,
                           }))}
                           className="grid size-11 place-items-center rounded-full text-lg hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
@@ -209,7 +212,7 @@ export default function Services({
               <button
                 key={idx}
                 type="button"
-                aria-label={`Go to services page ${idx + 1}`}
+                aria-label={`${t("Show services page", "Leistungsübersicht, Seite")} ${idx + 1}`}
                 onClick={() => setCurrentPage(idx)}
                 className={`h-2.5 w-2.5 rounded-full transition-colors ${
                   idx === clampedCurrentPage ? "bg-black" : "bg-black/25"

@@ -2,13 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import type { ReviewsData } from "@/types/home";
+import type { StudioHighlightsData } from "@/types/home";
 
-type ReviewsProps = {
-  data: ReviewsData;
-};
-
-export default function Reviews({ data }: ReviewsProps) {
+export default function StudioHighlights({ data }: { data: StudioHighlightsData }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -17,9 +13,9 @@ export default function Reviews({ data }: ReviewsProps) {
     }, 4000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [data.items.length]);
 
-  const activeReview = data.items[activeIndex];
+  const item = data.items[activeIndex];
 
   return (
     <section
@@ -28,18 +24,12 @@ export default function Reviews({ data }: ReviewsProps) {
     >
       <div className="absolute inset-0 bg-black/55" />
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <div className="mb-4 text-[18px] tracking-[0.22em] text-[#f4c15d]">
-          {data.starsText}
-        </div>
+        <h2 className="mb-4 text-sm uppercase tracking-[0.25em] text-white/90">{item.title}</h2>
         <p
-          key={activeReview.name}
           className="mx-auto max-w-3xl text-xl italic leading-relaxed md:text-[18px] md:leading-[1.35]"
           style={{ fontFamily: "var(--font-playfair-display), serif" }}
         >
-          &quot;{activeReview.message}&quot;
-        </p>
-        <p className="mt-6 text-sm uppercase tracking-[0.25em] text-white/90">
-          {activeReview.name}
+          {item.description}
         </p>
       </div>
     </section>

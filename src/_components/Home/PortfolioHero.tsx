@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 import type { HeroSlide } from "@/types/home";
 import { ArrowDownIcon } from "lucide-react";
+import { useSiteLanguage } from "../SiteLanguage";
 
 function renderDescription(description: string) {
   let key = 0;
@@ -65,6 +66,7 @@ type PortfolioHeroProps = {
 };
 
 export default function PortfolioHero({ slides }: PortfolioHeroProps) {
+  const { t } = useSiteLanguage();
   const heroSlides = useMemo(() => slides, [slides]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [hasEntered, setHasEntered] = useState(false);
@@ -187,7 +189,7 @@ export default function PortfolioHero({ slides }: PortfolioHeroProps) {
       <button
         type="button"
         onClick={handleScrollToNext}
-        aria-label="Scroll to next section"
+        aria-label={t("Scroll to next section", "Zum nächsten Abschnitt scrollen")}
         className={`group absolute bottom-8 left-1/2 z-20 -translate-x-1/2 transition-all duration-300 ${
           showScrollCue
             ? "translate-y-0 opacity-100"

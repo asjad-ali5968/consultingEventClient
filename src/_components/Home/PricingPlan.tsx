@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useSiteLanguage } from "../SiteLanguage";
 
 import type { PricingPlanData } from "@/types/home";
 
@@ -11,6 +12,7 @@ type PricingPlanProps = {
 };
 
 export default function PricingPlan({ data }: PricingPlanProps) {
+  const { t } = useSiteLanguage();
   const [activePlan, setActivePlan] = useState(0);
   const [direction, setDirection] = useState(1);
   const dragStartX = useRef<number | null>(null);
@@ -48,7 +50,7 @@ export default function PricingPlan({ data }: PricingPlanProps) {
   };
 
   return (
-    <section className="bg-[#efefef] px-6 py-24">
+    <section id="packages" className="scroll-mt-20 bg-[#efefef] px-6 py-24">
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
           <div>
@@ -56,7 +58,7 @@ export default function PricingPlan({ data }: PricingPlanProps) {
               {data.eyebrow}
             </p>
             <h2 className="mt-1 text-4xl text-black md:text-[52px]">
-              {data.heading.title}
+              {data.heading.title}{" "}
               <span
                 className="ml-3 inline-block align-middle text-[72px] leading-none font-medium"
                 style={{ fontFamily: "var(--font-league-script), cursive" }}
@@ -117,19 +119,13 @@ export default function PricingPlan({ data }: PricingPlanProps) {
             >
               <h3 className="text-[38px] leading-tight">
                 {plan.title}
-                <span
-                  className="ml-2 inline-block align-baseline text-[64px] leading-none font-medium"
-                  style={{ fontFamily: "var(--font-league-script), cursive" }}
-                >
-                  {data.heading.scriptWord}
-                </span>
               </h3>
               {plan.price ? (
                 <p className="mt-4 text-[30px] leading-none">{plan.price}</p>
               ) : null}
-              <p className="mt-2 font-sans text-xs uppercase tracking-[0.18em] text-white/80">
-                {plan.subtitle}
-              </p>
+              {plan.subtitle && (
+                <p className="mt-2 font-sans text-xs uppercase tracking-[0.18em] text-white/80">{plan.subtitle}</p>
+              )}
               <p className="mt-5 font-sans text-[15px] leading-7 text-white/95">
                 {plan.description}
               </p>
@@ -149,7 +145,7 @@ export default function PricingPlan({ data }: PricingPlanProps) {
               key={idx}
               type="button"
               onClick={() => goToPlan(idx)}
-              aria-label={`Show package ${idx + 1}`}
+              aria-label={`${t("Show package", "Paket anzeigen")} ${idx + 1}`}
               className={`h-2.5 w-2.5 rounded-full transition-colors ${
                 idx === activePlan ? "bg-black" : "bg-black/25"
               }`}

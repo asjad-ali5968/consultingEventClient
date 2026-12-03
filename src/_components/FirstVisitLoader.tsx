@@ -2,21 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { LOADER_SESSION_KEY, useLoaderGate } from "./LoaderGateProvider";
+import { useLoaderGate } from "./LoaderGateProvider";
+import { brandLogo, brandName } from "@/helper/dekoBrand";
 
 const SPLIT_DURATION_MS = 700;
 const LOADER_DISPLAY_MS = 1000;
-const LOADER_BG = "#5c4033";
+const LOADER_BG = "#4f584f";
 
 export default function FirstVisitLoader() {
-  const { markLoaderComplete } = useLoaderGate();
-
-  const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window === "undefined") {
-      return false;
-    }
-    return window.sessionStorage.getItem(LOADER_SESSION_KEY) !== "1";
-  });
+  const { contentVisible, markLoaderComplete } = useLoaderGate();
+  const isVisible = !contentVisible;
 
   const [logoReady, setLogoReady] = useState(false);
   const [isSplitting, setIsSplitting] = useState(false);
@@ -61,7 +56,6 @@ export default function FirstVisitLoader() {
       return;
     }
     completionRef.current = true;
-    setIsVisible(false);
     markLoaderComplete();
   }
 
@@ -97,14 +91,14 @@ export default function FirstVisitLoader() {
         }}
       >
         <Image
-          src="/logo/illustration.webp"
-          alt="Dora's Designs logo"
-          width={420}
-          height={420}
+          src={brandLogo}
+          alt={brandName}
+          width={150}
+          height={150}
           priority
           unoptimized
-          className="h-auto w-[220px] max-w-full sm:w-[320px] md:w-[420px]"
-          onLoadingComplete={() => setLogoReady(true)}
+          className="size-28 rounded-full sm:size-36"
+          onLoad={() => setLogoReady(true)}
           onError={() => setLogoReady(true)}
         />
       </div>
