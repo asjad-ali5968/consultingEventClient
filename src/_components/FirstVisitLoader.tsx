@@ -64,7 +64,11 @@ export default function FirstVisitLoader() {
   }
 
   return (
-    <div className="fixed inset-0 z-1000" aria-hidden>
+    <div
+      className="fixed inset-0 z-1000"
+      data-first-visit-loader
+      aria-hidden
+    >
       <div
         className="absolute inset-y-0 left-0 w-1/2 will-change-transform"
         style={{

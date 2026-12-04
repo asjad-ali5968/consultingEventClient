@@ -52,6 +52,10 @@ body {
   font-family: var(--font-didact-gothic), sans-serif;
 }
 
+html[data-loader-complete="true"] [data-first-visit-loader] {
+  display: none;
+}
+
 h1,
 h2,
 h3,

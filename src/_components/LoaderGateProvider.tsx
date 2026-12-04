@@ -7,8 +7,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { FIRST_VISIT_LOADER_SESSION_KEY } from "./loaderConstants";
 
-const sessionKey = "first-visit-loader-shown";
 const changes = new EventTarget();
 let completed = false;
 
@@ -19,7 +19,9 @@ function subscribe(notify: () => void) {
 
 function hasCompleted() {
   try {
-    return completed || sessionStorage.getItem(sessionKey) === "1";
+    return (
+      completed || sessionStorage.getItem(FIRST_VISIT_LOADER_SESSION_KEY) === "1"
+    );
   } catch {
     return completed;
   }
@@ -27,8 +29,9 @@ function hasCompleted() {
 
 function markLoaderComplete() {
   completed = true;
+  document.documentElement.dataset.loaderComplete = "true";
   try {
-    sessionStorage.setItem(sessionKey, "1");
+    sessionStorage.setItem(FIRST_VISIT_LOADER_SESSION_KEY, "1");
   } catch {
     // Still dismiss the loader in browsers that restrict storage.
   }
@@ -43,7 +46,7 @@ type LoaderGateContextValue = {
 const LoaderGateContext = createContext<LoaderGateContextValue | null>(null);
 
 export function LoaderGateProvider({ children }: { children: ReactNode }) {
-  const contentVisible = useSyncExternalStore(subscribe, hasCompleted, () => true);
+  const contentVisible = useSyncExternalStore(subscribe, hasCompleted, () => false);
 
   const value = useMemo(
     () => ({ contentVisible, markLoaderComplete }),
