@@ -31,7 +31,8 @@
 }
 .imageNote { margin-top: .65rem; text-align: right; font-size: .64rem; letter-spacing: .16em; }
 
-.experience { background: var(--paper); }
+.experience { color: #fff; background: #748173; }
+.experience .title em, .experience .beat { color: #e2eadb; }
 .pin { display: grid; align-items: center; padding-block: clamp(5.5rem, 12vh, 8rem) 3rem; }
 .experience[data-animated] { height: 300svh; }
 .experience[data-animated] .pin { position: sticky; top: 0; min-height: 100svh; }

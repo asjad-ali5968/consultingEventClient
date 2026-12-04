@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useLenis } from "lenis/react";
+import { useEffect, useRef, useState } from "react";
 import { brandName } from "@/helper/dekoBrand";
 import { LanguageSwitch, useSiteLanguage } from "./SiteLanguage";
 import styles from "./navbar.module.css";
@@ -36,8 +37,31 @@ const navItems: NavItem[] = [
 export default function Navbar() {
   const { language, t } = useSiteLanguage();
   const pathname = usePathname();
+  const lenis = useLenis();
+  const previousPathname = useRef<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!lenis) {
+      return;
+    }
+
+    if (previousPathname.current === null) {
+      previousPathname.current = pathname;
+      return;
+    }
+
+    if (previousPathname.current === pathname) {
+      return;
+    }
+
+    previousPathname.current = pathname;
+
+    if (!window.location.hash) {
+      lenis.scrollTo(0, { immediate: true });
+    }
+  }, [lenis, pathname]);
 
   useEffect(() => {
     document.documentElement.lang = language;
