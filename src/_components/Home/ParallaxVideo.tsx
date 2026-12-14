@@ -63,7 +63,6 @@ export default function ParallaxVideo({ data }: ParallaxVideoProps) {
             </button>
             <video
               src={videoSrc}
-              poster={data.backgroundImage}
               className="block h-auto max-h-[82svh] w-auto max-w-full bg-black object-contain"
               controls
               autoPlay
