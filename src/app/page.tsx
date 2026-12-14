@@ -15,8 +15,17 @@ import { useSiteLanguage } from "@/_components/SiteLanguage";
 import ContactFaq from "@/_components/Contact/ContactFaq";
 
 export default function Home() {
+  console.log("hallo anna");
   const { t } = useSiteLanguage();
-  const { aboutUsData, heroData, parallaxVideoData, portfolioData, pricingPlanData, highlights, servicesData } = getHomeData(t);
+  const {
+    aboutUsData,
+    heroData,
+    parallaxVideoData,
+    portfolioData,
+    pricingPlanData,
+    highlights,
+    servicesData,
+  } = getHomeData(t);
   return (
     <div className="overflow-x-clip">
       <Hero slides={heroData.slides} />
