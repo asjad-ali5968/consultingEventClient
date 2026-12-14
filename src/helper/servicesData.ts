@@ -5,6 +5,8 @@ import { dekoEventsPhoto } from "./dekoEventsPhotos";
 import { clients, getFaq, getNewsletter } from "./sharedContent";
 
 const photoSrc = (number: number) => dekoEventsPhoto(number).src;
+const annaServicePhoto = (number: number) =>
+  `https://res.cloudinary.com/y0j8ldna/image/upload/v1797237723/${number}.jpg`;
 
 export function getServices(t: Translate): ServicesData {
   return {
@@ -13,13 +15,12 @@ export function getServices(t: Translate): ServicesData {
     description: t("Discover balloon installations, party backdrops and personalised details for your celebration.",
       "Entdecke Balloninstallationen, Fotokulissen und persönliche Details für dein Fest."),
     items: [
-      { title: t("Garden", "Deko im"), accent: t("décor", "Garten"), image: photoSrc(1), gallery: [46, 38, 32, 24, 43, 81].map(photoSrc) },
-      { title: t("Birthday", "Zum"), accent: t("parties", "Geburtstag"), image: photoSrc(19), gallery: [photoSrc(24)] },
-      { title: t("Balloon", "Dekoration mit"), accent: t("décor", "Ballons"), image: photoSrc(34) },
-      { title: t("Indoor", "Deko für"), accent: t("décor", "Innenräume"), image: photoSrc(38) },
-      { title: t("Personalised", "Persönliche"), accent: t("details", "Details"), image: photoSrc(54) },
-      { title: t("Wedding", "Zur"), accent: t("décor", "Hochzeit"), image: photoSrc(66) },
-      { title: t("Balloon", "Geschenke mit"), accent: t("gifts", "Ballons"), image: photoSrc(170) },
+      { title: t("Birthday", "Geburtstags"), accent: t("decoration", "dekoration"), image: annaServicePhoto(50) },
+      { title: t("Wedding", "Hochzeits"), accent: t("decoration", "dekoration"), image: annaServicePhoto(10) },
+      { title: t("Christmas", "Weihnachts"), accent: t("decoration", "dekoration"), image: annaServicePhoto(6) },
+      { title: t("Cake", "Torten"), accent: t("design", "design"), image: annaServicePhoto(9) },
+      { title: t("Scented", "Duft"), accent: t("candles", "kerzen"), image: annaServicePhoto(13) },
+      { title: t("Baby", "Baby"), accent: t("shower", "shower"), image: annaServicePhoto(21) },
     ],
     itemCtaLabel: t("Explore more →", "Mehr entdecken →"),
   };

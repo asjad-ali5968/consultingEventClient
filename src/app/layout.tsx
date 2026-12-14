@@ -72,7 +72,7 @@ export default function RootLayout({
       )}
     >
       <head>
-        <link rel="preload" href={brandLogo} as="image" type="image/png" />
+        <link rel="preload" href={brandLogo} as="image" type="image/svg+xml" />
         <Script
           id="first-visit-loader-state"
           strategy="beforeInteractive"

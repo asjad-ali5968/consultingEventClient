@@ -14,7 +14,7 @@ export default function ParallaxVideo({ data }: ParallaxVideoProps) {
 
   return (
     <section
-      className="relative bg-cover bg-center bg-no-repeat md:bg-fixed min-h-[500px]"
+      className="relative bg-cover bg-center bg-no-repeat md:bg-fixed min-h-[600px]"
       style={{ backgroundImage: `url('${data.backgroundImage}')` }}
     >
       <div className="absolute inset-0 bg-black/45" />

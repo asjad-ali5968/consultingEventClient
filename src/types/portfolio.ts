@@ -4,7 +4,13 @@ import type {
   PortfolioNewsletterData,
 } from "@/types/sharedSections";
 
-export type PortfolioCategory = "all" | "weddings" | "couples" | "events";
+export type PortfolioCategory =
+  | "all"
+  | "balloons"
+  | "weddings"
+  | "baby"
+  | "christmas"
+  | "favors";
 
 export type PortfolioPhoto = {
   src: string;

@@ -14,7 +14,7 @@ export default function ContactFaq({ data }: ContactFaqProps) {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 flex min-h-[75vh] items-center bg-[#748173] px-6 py-20 md:py-24"
+      className="scroll-mt-20 flex min-h-[80vh] items-center bg-[#748173] px-6 py-20 md:py-24"
     >
       <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="text-white">

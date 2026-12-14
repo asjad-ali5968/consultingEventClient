@@ -117,14 +117,14 @@ export default function PricingPlan({ data }: PricingPlanProps) {
               transition={{ duration: 0.32, ease: "easeOut" }}
               className="mt-12 w-full bg-[#7e8978] p-8 text-white md:absolute md:right-[-20px] md:top-15 md:mt-0 md:w-[560px] md:p-10"
             >
-              <h3 className="text-[38px] leading-tight">
-                {plan.title}
-              </h3>
+              <h3 className="text-[38px] leading-tight">{plan.title}</h3>
               {plan.price ? (
                 <p className="mt-4 text-[30px] leading-none">{plan.price}</p>
               ) : null}
               {plan.subtitle && (
-                <p className="mt-2 font-sans text-xs uppercase tracking-[0.18em] text-white/80">{plan.subtitle}</p>
+                <p className="mt-2 font-sans text-xs uppercase tracking-[0.18em] text-white/80">
+                  {plan.subtitle}
+                </p>
               )}
               <p className="mt-5 font-sans text-[15px] leading-7 text-white/95">
                 {plan.description}

@@ -100,7 +100,7 @@ export default function Navbar() {
     >
       <nav aria-label={t("Main navigation", "Hauptnavigation")} className="mx-auto flex h-20 w-full max-w-[1500px] items-center gap-2 px-4 max-[359px]:px-3 sm:gap-5 sm:px-8">
         <Link href="/" aria-label={brandName} onClick={() => setIsMenuOpen(false)} className={styles.wordmark}>
-          Deko Events
+          Anna Events
         </Link>
 
         <ul className="hidden items-center gap-6 text-white xl:flex 2xl:gap-9">

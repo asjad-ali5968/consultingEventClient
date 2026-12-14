@@ -1,4 +1,4 @@
-export const brandName = "Deko Events by Gessica";
-export const brandLogo = "/logo/deko-events-by-gessica.png";
-export const instagramHandle = "@dekoevents_bygessica";
-export const instagramUrl = "https://www.instagram.com/dekoevents_bygessica/";
+export const brandName = "Anna Events";
+export const brandLogo = "/logo/anna-events.svg";
+export const instagramHandle = "@annacatri422";
+export const instagramUrl = "https://www.instagram.com/annacatri422/";

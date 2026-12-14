@@ -31,8 +31,8 @@ export function getFaq(t: Translate): ContactFaqData {
   return {
     eyebrow: "FAQ",
     heading: { title: t("Your", "Deine"), scriptWord: t("questions", "Fragen") },
-    description: t("A few things you might want to know before getting in touch with Gessica.",
-      "Was du vielleicht wissen möchtest, bevor du Gessica schreibst."),
+    description: t("A few things you might want to know before getting in touch with Anna.",
+      "Was du vielleicht wissen möchtest, bevor du Anna schreibst."),
     items: [
       { question: t("Which occasions do you decorate?", "Für welche Anlässe dekorierst du?"),
         answer: t("Birthdays, weddings, baptisms and baby showers. Share your occasion and the setting you have in mind.",
@@ -41,14 +41,14 @@ export function getFaq(t: Translate): ContactFaqData {
         answer: t("In Wülfrath, North Rhine-Westphalia. Include the venue in your enquiry so we can discuss your location.",
           "In Wülfrath in Nordrhein-Westfalen. Nenne mir in deiner Anfrage den Veranstaltungsort, damit wir die Details besprechen können.") },
       { question: t("Can I choose my own colours?", "Kann ich meine Farben selbst wählen?"),
-        answer: t("Yes. Try the colour palettes in the celebration designer, or tell Gessica about your own combination.",
-          "Ja. Probiere die Farbpaletten im Konfigurator aus oder verrate Gessica deine eigene Farbkombination.") },
+        answer: t("Yes. Try the colour palettes in the celebration designer, or tell Anna about your own combination.",
+          "Ja. Probiere die Farbpaletten im Konfigurator aus oder verrate Anna deine eigene Farbkombination.") },
       { question: t("What should I include in my enquiry?", "Was gehört in meine Anfrage?"),
         answer: t("Start with the occasion, date and venue. Favourite colours, a name or a photo of the space can help shape the design.",
           "Am besten nennst du Anlass, Datum und Ort. Lieblingsfarben, ein Name oder ein Foto vom Raum helfen beim Entwurf.") },
       { question: t("How can I request a quote?", "Wie kann ich ein Angebot anfragen?"),
-        answer: t("Choose a design on the homepage or message @dekoevents_bygessica on Instagram with your event details.",
-          "Wähle auf der Startseite einen Entwurf oder schick deine Eckdaten auf Instagram an @dekoevents_bygessica.") },
+        answer: t("Choose a design on the homepage or message @annacatri422 on Instagram with your event details.",
+          "Wähle auf der Startseite einen Entwurf oder schick deine Eckdaten auf Instagram an @annacatri422.") },
     ],
   };
 }

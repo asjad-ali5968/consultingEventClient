@@ -8,8 +8,8 @@ export function getContactPage(t: Translate): ContactPageData {
   return {
     heroSlides: [{
       image: dekoEventsPhoto(40).src, tag: t("Get in touch", "Schreib uns"),
-      title: t("Contact Deko Events", "Kontakt zu Deko Events"),
-      description: t("Tell Gessica about <span>your celebration</span>.", "Erzähl Gessica von <span>deinem Fest</span>."),
+      title: t("Contact Anna Events", "Kontakt zu Anna Events"),
+      description: t("Tell Anna about <span>your celebration</span>.", "Erzähl Anna von <span>deinem Fest</span>."),
     }],
     contactDetailsData: {
       left: {
@@ -21,7 +21,7 @@ export function getContactPage(t: Translate): ContactPageData {
       },
       right: {
         title: t("Get in touch", "Deine Anfrage"),
-        description: t("Tell Gessica about the occasion, date and venue.", "Erzähl Gessica von deinem Anlass, deinem Termin und dem Veranstaltungsort."),
+        description: t("Tell Anna about the occasion, date and venue.", "Erzähl Anna von deinem Anlass, deinem Termin und dem Veranstaltungsort."),
         form: {
           placeholders: {
             name: t("Your name *", "Dein Name *"), email: t("Your email *", "Deine E-Mail-Adresse *"),
