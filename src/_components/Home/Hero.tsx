@@ -54,7 +54,7 @@ export default function Hero({ slides }: HeroProps) {
   }, [goToNext]);
 
   return (
-    <section className="relative h-screen w-full">
+    <section id="home-hero" className="relative h-screen w-full">
       <div className="absolute inset-0 z-0 h-full w-full overflow-hidden bg-black">
         <div
           className="flex h-full w-full transition-transform duration-700 ease-out"

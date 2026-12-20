@@ -11,6 +11,7 @@ import {
 import Navbar from "@/_components/navbar";
 import "./globals.css";
 import Footer from "@/_components/Home/Footer";
+import InstagramHelp from "@/_components/InstagramHelp";
 import FirstVisitLoader from "@/_components/FirstVisitLoader";
 import { LoaderGateProvider } from "@/_components/LoaderGateProvider";
 import { cn } from "@/lib/utils";
@@ -87,6 +88,7 @@ export default function RootLayout({
 
             <main className="flex-1">{children}</main>
             <Footer />
+            <InstagramHelp />
           </LoaderGateProvider>
         </ReactLenis>
       </body>
