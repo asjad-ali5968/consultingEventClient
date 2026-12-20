@@ -24,12 +24,13 @@ const navItems: NavItem[] = [
     label: "Services", de: "Leistungen",
     children: [
       { label: "Event décor", de: "Eventdekoration", href: "/portfolio" },
-      { label: "Balloons", de: "Ballons", href: "/portfolio?category=balloons" },
-      { label: "Scented candles", de: "Duftkerzen", href: "/portfolio?category=favors" },
+      { label: "Balloons", de: "Ballons", href: "/services/balloons" },
+      { label: "Scented candles", de: "Duftkerzen", href: "/services/scented-candles" },
+      { label: "Cakes", de: "Torten", href: "/services/cakes" },
     ],
   },
-  { label: "Calendar", de: "Kalender", href: "/about", enabled: false },
-  { label: "Contact", de: "Kontakt", href: "/contact", enabled: false },
+  { label: "Calendar", de: "Kalender", href: "/calendar", enabled: true },
+  { label: "Contact", de: "Kontakt", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -39,6 +40,8 @@ export default function Navbar() {
   const previousPathname = useRef<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const servicesTrigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!lenis) {
@@ -103,10 +106,34 @@ export default function Navbar() {
 
         <ul className="hidden items-center gap-6 text-white xl:flex 2xl:gap-9">
           {navItems.map((item) => (
-            <li key={item.label} className={item.children ? "group relative" : ""}>
+            <li
+              key={item.label}
+              className={item.children ? "relative" : ""}
+              onPointerEnter={item.children ? (event) => {
+                if (event.pointerType === "mouse") setIsServicesOpen(true);
+              } : undefined}
+              onPointerLeave={item.children ? (event) => {
+                if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+                  setIsServicesOpen(false);
+                }
+              } : undefined}
+              onBlur={item.children ? (event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setIsServicesOpen(false);
+              } : undefined}
+              onKeyDown={item.children ? (event) => {
+                if (event.key === "Escape" && isServicesOpen) {
+                  setIsServicesOpen(false);
+                  servicesTrigger.current?.focus();
+                }
+              } : undefined}
+            >
               {item.children ? (
                 <button
                   type="button"
+                  ref={servicesTrigger}
+                  aria-expanded={isServicesOpen}
+                  aria-controls="desktop-services"
+                  onClick={() => setIsServicesOpen((open) => !open)}
                   className="inline-flex items-center gap-1 font-serif text-[16px] font-normal text-white transition-colors hover:text-zinc-300"
                 >
                   {t(item.label, item.de)}
@@ -132,12 +159,13 @@ export default function Navbar() {
                 )
               )}
               {item.children && (
-                <div className="invisible absolute left-0 top-full z-50 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div id="desktop-services" hidden={!isServicesOpen} className="absolute left-0 top-full z-50 pt-5">
                   <ul className="w-56 bg-white py-4 text-black shadow-lg">
                     {item.children.map((child) => (
                       <li key={child.label}>
                         <Link
                           href={child.href}
+                          onClick={() => setIsServicesOpen(false)}
                           className="block px-6 py-3 text-[16px] leading-none text-black transition-colors hover:bg-black/5"
                         >
                           {t(child.label, child.de)}

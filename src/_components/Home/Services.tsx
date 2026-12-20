@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { getServices } from "@/helper/servicesData";
@@ -184,7 +185,7 @@ export default function Services({
                     </div>
                   )}
 
-                  <div className="absolute inset-x-0 bottom-[-30px]  p-5 text-white transition-all rounded-2xl duration-500 group-hover:bottom-0">
+                  <div className="absolute inset-x-0 bottom-0  p-5 text-white transition-all rounded-2xl duration-500 group-hover:bottom-0">
                     <h3 className="text-3xl leading-none">
                       <span className="font-serif">{service.title}</span>
                       <span
@@ -198,9 +199,11 @@ export default function Services({
                     </h3>
 
                     <div className="mt-3 h-px w-8 bg-white/70 transition-all rounded-2xl duration-500 group-hover:w-full" />
-                    <p className="mt-4 translate-y-2 font-sans text-sm uppercase tracking-[0.2em] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                      {data.itemCtaLabel}
-                    </p>
+                    {service.href && (
+                      <Link href={service.href} className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" aria-label={title}>
+                        {data.itemCtaLabel}
+                      </Link>
+                    )}
                   </div>
                 </article>
               );

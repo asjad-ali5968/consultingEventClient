@@ -1,4 +1,5 @@
 import type { ContactMapData } from "@/types/contact";
+import styles from "@/app/contact/contact.module.css";
 
 type ContactMapProps = {
   data: ContactMapData;
@@ -6,18 +7,14 @@ type ContactMapProps = {
 
 export default function ContactMap({ data }: ContactMapProps) {
   return (
-    <section className={`px-6 pb-24 bg-white`}>
-      <div className="mx-auto w-full max-w-6xl">
-        <div className="relative h-[420px] overflow-hidden border border-black/15 bg-[#d8d8d8] sm:h-[520px] md:h-[640px]">
+    <section id="studio-location" className={styles.location} aria-label={data.iframeTitle}>
           <iframe
             title={data.iframeTitle}
             src={data.src}
             loading={data.loading}
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full grayscale"
+            className={styles.map}
           />
-        </div>
-      </div>
     </section>
   );
 }

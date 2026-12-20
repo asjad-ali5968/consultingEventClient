@@ -1,4 +1,3 @@
-import type { HeroSlide } from "@/types/home";
 import type { ContactFaqData } from "@/types/about";
 import type {
   PortfolioClientsData,
@@ -12,25 +11,13 @@ export type ContactDetailsInfoItem = {
 
 export type ContactDetailsData = {
   left: {
-    title: string;
     items: {
       instagram: ContactDetailsInfoItem;
       address: { label: string; lines: string[] };
     };
   };
   right: {
-    title: string;
     description: string;
-    form: {
-      placeholders: {
-        name: string;
-        email: string;
-        phone: string;
-        subject: string;
-        message: string;
-      };
-      submitLabel: string;
-    };
   };
 };
 
@@ -41,7 +28,7 @@ export type ContactMapData = {
 };
 
 export type ContactPageData = {
-  heroSlides: HeroSlide[];
+  heroImage: string;
   contactDetailsData: ContactDetailsData;
   contactMapData: ContactMapData;
   contactFaqData: ContactFaqData;

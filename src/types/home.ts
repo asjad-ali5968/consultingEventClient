@@ -26,6 +26,7 @@ export type ServicesItem = {
   accent: string;
   image: string;
   gallery?: string[];
+  href?: string;
 };
 
 export type ServicesData = {
