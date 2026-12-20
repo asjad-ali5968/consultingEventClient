@@ -12,26 +12,24 @@ import styles from "./navbar.module.css";
 type NavItem = {
   label: string;
   de: string;
-  href: string;
+  href?: string;
   enabled?: boolean;
   children?: { label: string; de: string; href: string }[];
 };
 
 const navItems: NavItem[] = [
-  { label: "Home", de: "Startseite", href: "/", enabled: true },
-  { label: "Portfolio", de: "Portfolio", href: "/portfolio", enabled: true },
-  { label: "Services", de: "Leistungen", href: "/services" },
+  { label: "Home", de: "Startseite", href: "/" },
+  { label: "Portfolio", de: "Portfolio", href: "/portfolio" },
   {
-    label: "Décor packages", de: "Dekopakete",
-    href: "/#packages",
+    label: "Services", de: "Leistungen",
     children: [
-      { label: "Balloon décor", de: "Ballondekoration", href: "/services" },
-      { label: "Design your celebration", de: "Dein Fest gestalten", href: "/#designer" },
+      { label: "Event décor", de: "Eventdekoration", href: "/portfolio" },
+      { label: "Balloons", de: "Ballons", href: "/portfolio?category=balloons" },
+      { label: "Scented candles", de: "Duftkerzen", href: "/portfolio?category=favors" },
     ],
   },
-  { label: "Calendar", de: "Kalender", href: "/about" },
-  { label: "FAQs", de: "Häufige Fragen", href: "/#faq" },
-  { label: "Contact", de: "Kontakt", href: "/contact" },
+  { label: "Calendar", de: "Kalender", href: "/about", enabled: false },
+  { label: "Contact", de: "Kontakt", href: "/contact", enabled: false },
 ];
 
 export default function Navbar() {
@@ -106,29 +104,44 @@ export default function Navbar() {
         <ul className="hidden items-center gap-6 text-white xl:flex 2xl:gap-9">
           {navItems.map((item) => (
             <li key={item.label} className={item.children ? "group relative" : ""}>
-              {item.enabled ? (
-                <Link
-                  href={item.href}
-                  className={`inline-flex items-center gap-1 font-serif text-[16px] font-normal transition-colors hover:text-zinc-300 ${
-                    pathname === item.href ? "text-[#a9bd9eee]" : "text-white"
-                  }`}
+              {item.children ? (
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 font-serif text-[16px] font-normal text-white transition-colors hover:text-zinc-300"
                 >
                   {t(item.label, item.de)}
-                </Link>
+                  <ChevronDown className="mt-1 h-5 w-5" />
+                </button>
               ) : (
-                <span aria-disabled="true" className="inline-flex cursor-not-allowed items-center gap-1 font-serif text-[16px] font-normal text-white/50">
-                  {t(item.label, item.de)}
-                  {item.children && <ChevronDown className="mt-1 h-5 w-5" />}
-                </span>
+                item.enabled === false ? (
+                  <span
+                    aria-disabled="true"
+                    className="inline-flex cursor-not-allowed items-center gap-1 font-serif text-[16px] font-normal text-white/50"
+                  >
+                    {t(item.label, item.de)}
+                  </span>
+                ) : (
+                  <Link
+                    href={item.href ?? "/"}
+                    className={`inline-flex items-center gap-1 font-serif text-[16px] font-normal transition-colors hover:text-zinc-300 ${
+                      pathname === item.href ? "text-[#a9bd9eee]" : "text-white"
+                    }`}
+                  >
+                    {t(item.label, item.de)}
+                  </Link>
+                )
               )}
               {item.children && (
                 <div className="invisible absolute left-0 top-full z-50 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="w-56 bg-white py-4 text-black shadow-lg">
                     {item.children.map((child) => (
                       <li key={child.label}>
-                        <span aria-disabled="true" className="block cursor-not-allowed px-6 py-3 text-[16px] leading-none text-black/50">
+                        <Link
+                          href={child.href}
+                          className="block px-6 py-3 text-[16px] leading-none text-black transition-colors hover:bg-black/5"
+                        >
                           {t(child.label, child.de)}
-                        </span>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -157,9 +170,20 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4 text-base text-white">
             {navItems.map((item) => (
               <li key={item.label}>
-                {item.enabled ? (
+                {item.children ? (
+                  <button type="button" className="block font-serif font-normal text-white">
+                    {t(item.label, item.de)}
+                  </button>
+                ) : item.enabled === false ? (
+                  <span
+                    aria-disabled="true"
+                    className="block cursor-not-allowed font-serif font-normal text-white/50"
+                  >
+                    {t(item.label, item.de)}
+                  </span>
+                ) : (
                   <Link
-                    href={item.href}
+                    href={item.href ?? "/"}
                     onClick={() => setIsMenuOpen(false)}
                     className={`block font-serif font-normal transition-colors hover:text-zinc-300 ${
                       pathname === item.href ? "text-green-500" : "text-white"
@@ -167,10 +191,21 @@ export default function Navbar() {
                   >
                     {t(item.label, item.de)}
                   </Link>
-                ) : (
-                  <span aria-disabled="true" className="block cursor-not-allowed font-serif font-normal text-white/50">
-                    {t(item.label, item.de)}
-                  </span>
+                )}
+                {item.children && (
+                  <ul className="ml-4 mt-3 flex flex-col gap-3 border-l border-white/25 pl-4">
+                    {item.children.map((child) => (
+                      <li key={child.label}>
+                        <Link
+                          href={child.href}
+                          onClick={() => setIsMenuOpen(false)}
+                          className="block font-serif text-sm text-white/80"
+                        >
+                          {t(child.label, child.de)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </li>
             ))}

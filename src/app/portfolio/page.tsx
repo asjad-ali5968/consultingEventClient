@@ -1,22 +1,41 @@
 "use client";
 
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import PortfolioHero from "@/_components/Home/PortfolioHero";
 import PortfolioMasonry from "@/_components/Home/PortfolioMasonry";
-import PortfolioNewsletter from "@/_components/Home/PortfolioNewsletter";
-import StudioHighlights from "@/_components/Home/StudioHighlights";
 import { getPortfolioPage } from "@/helper/portfolioData";
-import { getStudioHighlights } from "@/helper/sharedContent";
 import { useSiteLanguage } from "@/_components/SiteLanguage";
+import type { PortfolioCategory } from "@/types/portfolio";
+import type { PortfolioMasonryData } from "@/types/portfolio";
+
+function FilteredPortfolio({ data }: { data: PortfolioMasonryData }) {
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const validCategories: PortfolioCategory[] = [
+    "all",
+    "balloons",
+    "weddings",
+    "baby",
+    "christmas",
+    "favors",
+  ];
+  const category = validCategories.includes(categoryParam as PortfolioCategory)
+    ? (categoryParam as PortfolioCategory)
+    : "all";
+
+  return <PortfolioMasonry key={category} data={data} initialCategory={category} />;
+}
 
 export default function PortfolioPage() {
   const { t } = useSiteLanguage();
-  const { heroSlides, masonry, newsletter } = getPortfolioPage(t);
+  const { heroSlides, masonry } = getPortfolioPage(t);
   return (
     <>
       <PortfolioHero slides={heroSlides} />
-      <PortfolioMasonry data={masonry} />
-      {/* <StudioHighlights data={getStudioHighlights(t)} />
-      <PortfolioNewsletter data={newsletter} /> */}
+      <Suspense fallback={null}>
+        <FilteredPortfolio data={masonry} />
+      </Suspense>
     </>
   );
 }

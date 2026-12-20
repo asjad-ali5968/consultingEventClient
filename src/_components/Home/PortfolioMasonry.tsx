@@ -18,11 +18,13 @@ const getColumnCount = (width: number) => {
 
 export default function PortfolioMasonry({
   data,
+  initialCategory = "all",
 }: {
   data: PortfolioMasonryData;
+  initialCategory?: PortfolioCategory;
 }) {
   const [activeCategory, setActiveCategory] =
-    useState<PortfolioCategory>("all");
+    useState<PortfolioCategory>(initialCategory);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [columnCount, setColumnCount] = useState(4);
 
