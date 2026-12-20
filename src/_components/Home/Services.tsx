@@ -141,11 +141,11 @@ export default function Services({
               return (
                 <article
                   key={service.image}
-                  className={`group relative overflow-hidden ${
+                  className={
                     servicesPage
-                      ? "h-[447px]"
-                      : "h-[360px] shrink-0 sm:h-[400px] lg:h-[447px]"
-                  }`}
+                      ? "overflow-hidden rounded-2xl bg-white"
+                      : "group relative h-[360px] shrink-0 overflow-hidden sm:h-[400px] lg:h-[447px]"
+                  }
                   style={
                     servicesPage
                       ? undefined
@@ -154,57 +154,103 @@ export default function Services({
                         }
                   }
                 >
-                  <Image
-                    src={photos[photoIndex]}
-                    alt={photos.length > 1 ? `${title}, ${t("photo", "Foto")} ${photoIndex + 1}` : title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110 rounded-2xl"
-                  />
-                  <div className="absolute inset-0 bg-black/35 transition-colors duration-500 group-hover:bg-black/10 rounded-2xl" />
+                  {servicesPage ? (
+                    <>
+                      <div className="relative h-[447px] overflow-hidden">
+                        <Image
+                          src={photos[photoIndex]}
+                          alt={photos.length > 1 ? `${title}, ${t("photo", "Foto")} ${photoIndex + 1}` : title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        {photos.length > 1 && (
+                          <div role="group" aria-label={`${t("Photos", "Fotos")} · ${title}`} className="absolute top-3 right-3 flex items-center rounded-full bg-black/75 text-white">
+                            {([-1, 1] as const).map((direction) => (
+                              <button
+                                key={direction}
+                                type="button"
+                                aria-label={direction === -1 ? t("Previous photo", "Vorheriges Foto") : t("Next photo", "Nächstes Foto")}
+                                onClick={() => setPhotoIndexes((previous) => ({
+                                  ...previous,
+                                  [service.image]: ((previous[service.image] ?? 0) + direction + photos.length) % photos.length,
+                                }))}
+                                className="grid size-11 place-items-center rounded-full text-lg hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                              >
+                                {direction === -1 ? "‹" : "›"}
+                              </button>
+                            ))}
+                            <span aria-live="polite" className="pr-3 text-xs tabular-nums">
+                              {photoIndex + 1} / {photos.length}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-5">
+                        {service.href ? (
+                          <Link href={service.href} aria-label={title} className="font-serif text-2xl text-black hover:underline">
+                            {title}
+                          </Link>
+                        ) : (
+                          <h3 className="font-serif text-2xl text-black">{title}</h3>
+                        )}
+                        {service.price && (
+                          <p className="mt-2 text-sm font-medium tracking-wide text-black/70">{service.price}</p>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <Image
+                        src={photos[photoIndex]}
+                        alt={photos.length > 1 ? `${title}, ${t("photo", "Foto")} ${photoIndex + 1}` : title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-110 rounded-2xl"
+                      />
+                      <div className="absolute inset-0 bg-black/35 transition-colors duration-500 group-hover:bg-black/10 rounded-2xl" />
 
-                  {photos.length > 1 && (
-                    <div role="group" aria-label={`${t("Photos", "Fotos")} · ${title}`} className="absolute top-3 right-3 flex items-center rounded-full bg-black/75 text-white">
-                      {([-1, 1] as const).map((direction) => (
-                        <button
-                          key={direction}
-                          type="button"
-                          aria-label={direction === -1 ? t("Previous photo", "Vorheriges Foto") : t("Next photo", "Nächstes Foto")}
-                          onClick={() => setPhotoIndexes((previous) => ({
-                            ...previous,
-                            [service.image]: ((previous[service.image] ?? 0) + direction + photos.length) % photos.length,
-                          }))}
-                          className="grid size-11 place-items-center rounded-full text-lg hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                        >
-                          {direction === -1 ? "‹" : "›"}
-                        </button>
-                      ))}
-                      <span aria-live="polite" className="pr-3 text-xs tabular-nums">
-                        {photoIndex + 1} / {photos.length}
-                      </span>
-                    </div>
+                      {photos.length > 1 && (
+                        <div role="group" aria-label={`${t("Photos", "Fotos")} · ${title}`} className="absolute top-3 right-3 flex items-center rounded-full bg-black/75 text-white">
+                          {([-1, 1] as const).map((direction) => (
+                            <button
+                              key={direction}
+                              type="button"
+                              aria-label={direction === -1 ? t("Previous photo", "Vorheriges Foto") : t("Next photo", "Nächstes Foto")}
+                              onClick={() => setPhotoIndexes((previous) => ({
+                                ...previous,
+                                [service.image]: ((previous[service.image] ?? 0) + direction + photos.length) % photos.length,
+                              }))}
+                              className="grid size-11 place-items-center rounded-full text-lg hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            >
+                              {direction === -1 ? "‹" : "›"}
+                            </button>
+                          ))}
+                          <span aria-live="polite" className="pr-3 text-xs tabular-nums">
+                            {photoIndex + 1} / {photos.length}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="absolute inset-x-0 bottom-0 p-5 text-white transition-all rounded-2xl duration-500 group-hover:bottom-0">
+                        <h3 className="text-3xl leading-none">
+                          <span className="font-serif">{service.title}</span>
+                          <span
+                            className="ml-2 inline-block align-baseline text-[54px]"
+                            style={{ fontFamily: "var(--font-league-script), cursive" }}
+                          >
+                            {service.accent}
+                          </span>
+                        </h3>
+                        <div className="mt-3 h-px w-8 bg-white/70 transition-all rounded-2xl duration-500 group-hover:w-full" />
+                        {service.href && (
+                          <Link href={service.href} className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" aria-label={title}>
+                            {data.itemCtaLabel}
+                          </Link>
+                        )}
+                      </div>
+                    </>
                   )}
-
-                  <div className="absolute inset-x-0 bottom-0  p-5 text-white transition-all rounded-2xl duration-500 group-hover:bottom-0">
-                    <h3 className="text-3xl leading-none">
-                      <span className="font-serif">{service.title}</span>
-                      <span
-                        className="ml-2 inline-block align-baseline text-[54px]"
-                        style={{
-                          fontFamily: "var(--font-league-script), cursive",
-                        }}
-                      >
-                        {service.accent}
-                      </span>
-                    </h3>
-
-                    <div className="mt-3 h-px w-8 bg-white/70 transition-all rounded-2xl duration-500 group-hover:w-full" />
-                    {service.href && (
-                      <Link href={service.href} className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" aria-label={title}>
-                        {data.itemCtaLabel}
-                      </Link>
-                    )}
-                  </div>
                 </article>
               );
             })}

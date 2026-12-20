@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLoaderGate } from "./LoaderGateProvider";
-import { brandLogo, brandName } from "@/helper/dekoBrand";
+import { brandName } from "@/helper/dekoBrand";
 
 const SPLIT_DURATION_MS = 700;
 const LOADER_DISPLAY_MS = 1000;
 const LOADER_BG = "#4f584f";
+const LOADING_LOGO = "/logo/anna-events-loading.svg";
 
 export default function FirstVisitLoader() {
   const { contentVisible, markLoaderComplete } = useLoaderGate();
@@ -95,7 +96,7 @@ export default function FirstVisitLoader() {
         }}
       >
         <Image
-          src={brandLogo}
+          src={LOADING_LOGO}
           alt={brandName}
           width={150}
           height={150}

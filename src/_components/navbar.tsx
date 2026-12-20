@@ -23,10 +23,9 @@ const navItems: NavItem[] = [
   {
     label: "Services", de: "Leistungen",
     children: [
-      { label: "Event décor", de: "Eventdekoration", href: "/portfolio" },
       { label: "Balloons", de: "Ballons", href: "/services/balloons" },
-      { label: "Scented candles", de: "Duftkerzen", href: "/services/scented-candles" },
       { label: "Cakes", de: "Torten", href: "/services/cakes" },
+      { label: "Scented candles", de: "Duftkerzen", href: "/services/scented-candles" },
     ],
   },
   { label: "Calendar", de: "Kalender", href: "/calendar", enabled: true },

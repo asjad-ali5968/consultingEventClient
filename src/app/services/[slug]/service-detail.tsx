@@ -68,9 +68,17 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           <h2 id="service-gallery" className="mb-6 font-serif text-4xl">{t("Gallery", "Galerie")}</h2>
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {gallery.map((photo, index) => (
-              <div key={photo} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white">
-                <Image src={annaServicePhoto(photo)} alt={`${title} · ${t("Photo", "Foto")} ${index + 2}`} fill sizes="(max-width: 1023px) 50vw, 384px" className="object-cover" />
-              </div>
+              <article key={photo} className="overflow-hidden rounded-2xl bg-white">
+                <div className="relative aspect-[4/5]">
+                  <Image src={annaServicePhoto(photo)} alt={`${title} · ${t("Photo", "Foto")} ${index + 2}`} fill sizes="(max-width: 1023px) 50vw, 384px" className="object-cover" />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif text-xl">{title}</h3>
+                  <p className="mt-1 text-sm text-[#55434a]">
+                    {t("From", "ab")} €{price}{slug === "scented-candles" && t(" per candle", " pro Kerze")}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </section>

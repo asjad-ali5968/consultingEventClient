@@ -1,8 +1,5 @@
 import type { ContactFaqData } from "@/types/about";
-import type {
-  PortfolioClientsData,
-  PortfolioNewsletterData,
-} from "@/types/sharedSections";
+import type { PortfolioClientsData } from "@/types/sharedSections";
 
 export type ContactDetailsInfoItem = {
   label: string;
@@ -32,7 +29,6 @@ export type ContactPageData = {
   contactDetailsData: ContactDetailsData;
   contactMapData: ContactMapData;
   contactFaqData: ContactFaqData;
-  newsletter: PortfolioNewsletterData;
   clients: PortfolioClientsData;
 };
 

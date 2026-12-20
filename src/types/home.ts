@@ -27,6 +27,7 @@ export type ServicesItem = {
   image: string;
   gallery?: string[];
   href?: string;
+  price?: string;
 };
 
 export type ServicesData = {
